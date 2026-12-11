@@ -4,7 +4,7 @@ export interface Env {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export const onRequestPost: PagesFunction<Env> = async (context) => {
+export const onRequestPost = async (context: { request: Request; env: Env }) => {
   try {
     const body = (await context.request.json().catch(() => null)) as {
       email?: string;
