@@ -1,0 +1,37 @@
+# USAJOBS Federal Resume 2-Page & 5-Page OPM Compliance Kit (2026)
+Source: AuditMyCV (https://auditmy.cv/resources/)
+Reference: USAJOBS.gov & OPM Federal Resume Guidelines
+
+========================================================================
+1. OPM 2-PAGE VS. TRADITIONAL 5-PAGE RULES
+========================================================================
+- New OPM 2-Page Standard: Many federal announcements now enforce a strict
+  2-page limit (~700-1,000 words) for initial HR screening. Check the
+  "How to Apply" and "Required Documents" sections of the announcement.
+- Traditional Federal Format: Up to 5 pages (~1,500-2,500 words) when
+  detailed specialized experience narratives are requested.
+
+========================================================================
+2. MANDATORY EXPERIENCE BLOCK FORMAT (REQUIRED FOR EVERY ROLE)
+========================================================================
+
+[Position Title] | [Agency or Company Name]
+[City, State]
+Dates: [MM/YYYY] – [MM/YYYY or Present]
+Hours per week: [e.g., 40 hours/week]
+Salary: [$XX,XXX per year] (or [GS-XX Step X] if federal)
+Series & Grade (if applicable): [e.g., GS-2210-12]
+Supervisor: [Name, Phone] (Optional: "May contact: Yes/No")
+
+Duties & Accomplishments:
+- [Directly mirror specialized experience keywords from the USAJOBS announcement]
+- [Describe scope, budget, team size, and measurable outcomes]
+- [Use plain language; avoid unexplained private-sector acronyms]
+
+========================================================================
+3. USAJOBS PRIVACY & PII RED LINES (NEVER INCLUDE)
+========================================================================
+[X] NEVER include Social Security Number (SSN)
+[X] NEVER include Date of Birth (DOB) or age
+[X] NEVER include photograph, marital status, or citizenship/passport number
+[X] NEVER include classified or sensitive agency operational details

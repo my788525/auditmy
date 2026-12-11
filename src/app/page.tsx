@@ -58,6 +58,23 @@ export default function HomePage() {
         ))}
       </section>
 
+      <section className="bg-emerald-50 border border-emerald-200 rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <h2 className="text-lg font-bold text-emerald-950">
+            Free 2026 ATS &amp; Federal Resume Resource Kits
+          </h2>
+          <p className="text-sm text-emerald-900/80 max-w-2xl">
+            Download our ATS-safe single-column template, USAJOBS OPM compliance kit, 150+ quantified action verbs, and EEOC-compliant career gap scripts—unlocked with your email.
+          </p>
+        </div>
+        <Link
+          href="/resources/"
+          className="shrink-0 inline-flex items-center justify-center rounded-lg bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 transition"
+        >
+          Get Free Kits →
+        </Link>
+      </section>
+
       <section className="space-y-4">
         <h2 className="text-xl font-bold text-slate-900">2026 Benchmark Data</h2>
         <div className="grid gap-4 sm:grid-cols-2">

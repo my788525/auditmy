@@ -1,0 +1,44 @@
+# 150+ High-Impact Action Verbs & Quantified Bullet Formulas
+Source: AuditMyCV (https://auditmy.cv/resources/)
+
+========================================================================
+1. THE QUANTIFIED BULLET FORMULA
+========================================================================
+Formula: [Strong Action Verb] + [Specific Task/Project] + [Scope/Scale] + [Measurable Outcome ($, %, #)]
+
+Weak:   "Responsible for managing cloud infrastructure and helping reduce costs."
+Strong: "Architected AWS auto-scaling policies across 14 microservices, cutting monthly compute spend by 28% ($14,200/mo)."
+
+========================================================================
+2. REPLACE WEAK VERBS WITH HIGH-IMPACT ALTERNATIVES
+========================================================================
+Instead of "Helped / Assisted":
+  Accelerated, Enabled, Facilitated, Partnered, Supported, Streamlined
+
+Instead of "Responsible for / Handled":
+  Directed, Executed, Governed, Orchestrated, Owned, Spearheaded
+
+Instead of "Worked on / Made":
+  Architected, Built, Deployed, Engineered, Formulated, Launched
+
+Instead of "Improved / Fixed":
+  Automated, Consolidated, Eliminated, Modernized, Optimized, Remediated
+
+========================================================================
+3. ACTION VERBS BY FUNCTION
+========================================================================
+Engineering & Data:
+  Architected, Automated, Benchmarked, Debugged, Deployed, Engineered,
+  Indexed, Migrated, Optimized, Refactored, Scaled, Instrumented
+
+Product & Strategy:
+  Championed, Defined, Differentiated, Launched, Monetized, Prioritized,
+  Repositioned, Scoped, Validated, Roadmapped
+
+Operations & Finance:
+  Audited, Consolidated, Forecasted, Negotiated, Procured, Reconciled,
+  Reduced, Restructured, Standardized, Underwrote
+
+Leadership & Cross-Functional:
+  Aligned, Coached, Delegated, Mentored, Mobilized, Recruited, Resolved,
+  Supervised, Trained, Unified

@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/career-gap-framer/",
     "/ats-parser-compatibility-matrix/",
     "/federal-vs-private-resume-rules/",
+    "/resources/",
     "/methodology/",
     "/about/",
     "/editorial-policy/",

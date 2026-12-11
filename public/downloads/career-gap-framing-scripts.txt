@@ -1,0 +1,40 @@
+# Career Gap & Layoff Framing Scripts (EEOC-Compliant, 2026)
+Source: AuditMyCV (https://auditmy.cv/resources/)
+Reference: EEOC Privacy Best Practices & ATS Continuity Standards
+
+========================================================================
+1. RESUME CONTINUITY TEMPLATES (MM/YYYY FORMAT)
+========================================================================
+
+A. Company-Wide Layoff / Restructuring
+   [Former Title] | [Company Name] — [City, State]
+   [03/2022] – [08/2025]
+   - [Normal achievement bullets...]
+   - Note (optional): Position eliminated as part of company-wide 15% restructuring.
+
+B. Family Caregiving (EEOC-Compliant — No Medical/Family Details)
+   Planned Career Break — Family Caregiving | [City, State]
+   [09/2025] – [06/2026]
+   - Managed household transition and full-time family caregiving responsibilities.
+   - Maintained domain currency through [industry reading / certification / consulting].
+
+C. Upskilling / Sabbatical
+   Professional Sabbatical & Technical Upskilling | [City, State]
+   [01/2026] – [08/2026]
+   - Completed [Certification / Coursework] in [Target Skill].
+   - Built [Project Name] applying [Tool/Framework] to [Problem].
+
+========================================================================
+2. 30-SECOND INTERVIEW SCRIPTS
+========================================================================
+Layoff Script:
+"My role was part of a broader organizational restructuring in [Month/Year].
+Since then, I've focused on [upskilling/consulting/targeted search] and I'm
+excited to bring my background in [Core Skill] to your team."
+
+Caregiving Script:
+"I took a planned break for family caregiving, which is now resolved. During
+that time I stayed current in [Field], and I'm ready to re-enter full-time."
+
+PRIVACY REMINDER: Never disclose specific medical diagnoses, pregnancy,
+divorce, or protected-class details on a resume or in initial screening.

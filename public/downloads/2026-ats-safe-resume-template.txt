@@ -1,0 +1,46 @@
+# 2026 ATS-Safe Resume Template & Section Checklist
+Source: AuditMyCV (https://auditmy.cv/resources/)
+Compatibility: Workday, Greenhouse, Lever, iCIMS, Taleo
+
+========================================================================
+1. SINGLE-COLUMN ATS-SAFE TEMPLATE (COPY & PASTE)
+========================================================================
+
+[FIRST LAST NAME]
+[City, State] | [Phone] | [Email] | [LinkedIn URL] | [Portfolio/GitHub URL]
+
+PROFESSIONAL SUMMARY
+[2-3 lines summarizing years of experience, core domain expertise, and 1-2 quantified outcomes.]
+
+CORE SKILLS
+- Technical & Tools: [Skill 1], [Skill 2], [Skill 3], [Skill 4]
+- Domain & Methodologies: [Skill 5], [Skill 6], [Skill 7], [Skill 8]
+
+PROFESSIONAL EXPERIENCE
+
+[Job Title] | [Company Name] — [City, State]
+[MM/YYYY] – [MM/YYYY or Present]
+- [Action Verb] + [What You Built/Led] + [Quantified Result: %, $, time saved, or scale].
+- [Action Verb] + [Cross-functional or technical initiative] + [Measurable business impact].
+- [Action Verb] + [Process improvement or cost reduction] + [Verified metric].
+
+[Previous Job Title] | [Company Name] — [City, State]
+[MM/YYYY] – [MM/YYYY]
+- [Action Verb] + [Core deliverable] + [Quantified Result].
+- [Action Verb] + [Core deliverable] + [Quantified Result].
+
+EDUCATION
+[Degree, Major] — [University Name], [City, State] ([MM/YYYY])
+
+CERTIFICATIONS
+- [Certification Name], [Issuing Organization] ([YYYY])
+
+========================================================================
+2. 2026 ATS PARSING HAZARDS TO ELIMINATE
+========================================================================
+[ ] No multi-column tables, text boxes, or floating sidebars
+[ ] No headers/footers containing contact info (parsers often skip them)
+[ ] Use standard MM/YYYY dates (NEVER "Summer 2024" or "Q3 2025")
+[ ] No PDF ligatures (fi, fl, ff) or decorative Unicode icons/stars
+[ ] Standard section headings only: Experience, Education, Skills, Summary
+[ ] Save as clean .docx or text-selectable .pdf (never scanned image PDF)

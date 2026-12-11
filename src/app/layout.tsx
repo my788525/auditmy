@@ -71,6 +71,9 @@ export default function RootLayout({
               <Link href="/career-gap-framer/" className="hover:text-emerald-700 py-1">
                 Gap Framer
               </Link>
+              <Link href="/resources/" className="hover:text-emerald-700 py-1 font-semibold text-emerald-700">
+                Free Kits
+              </Link>
               <Link href="/methodology/" className="hover:text-emerald-700 py-1">
                 Methodology
               </Link>
