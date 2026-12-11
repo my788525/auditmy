@@ -29,6 +29,7 @@ export function checkFederalResume(resumeText: string): FederalResumeResult {
   const hasSupervisor = /\b(supervisor|may\s+contact|reference)\b/i.test(text);
   const hasFullDates = /\b(0?[1-9]|1[0-2])\/\d{4}\b|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{4}\b/i.test(text);
   const hasFederalDepth = wordCount >= 600;
+  const hasPiiRedFlag = /\b(\d{3}-\d{2}-\d{4}|ssn|social\s+security\s+number|date\s+of\s+birth|dob)\b/i.test(text);
 
   const checks: FederalCheckItem[] = [
     {
@@ -68,8 +69,16 @@ export function checkFederalResume(resumeText: string): FederalResumeResult {
       label: "Federal Detail Depth (600+ words)",
       passed: hasFederalDepth,
       detail: hasFederalDepth
-        ? `Word count is ${wordCount} words.`
-        : `Only ${wordCount} words detected. Federal resumes typically require 2–5 pages of detailed accomplishments.`,
+        ? `Word count is ${wordCount} words (verify announcement page cap under OPM 2-page vs. 5-page rules).`
+        : `Only ${wordCount} words detected. Unless capped at 2 pages by the JOA, federal resumes typically require detailed duties and accomplishments.`,
+    },
+    {
+      id: "no_pii_or_ssn",
+      label: "No SSN / DOB / Prohibited PII",
+      passed: !hasPiiRedFlag,
+      detail: !hasPiiRedFlag
+        ? "No SSN or date-of-birth PII detected."
+        : "Remove SSN, Date of Birth, or photos—USAJOBS explicitly prohibits PII on federal resumes.",
     },
   ];
 

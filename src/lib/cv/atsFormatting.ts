@@ -61,14 +61,35 @@ export function scanAtsFormatting(resumeText: string): AtsFormattingResult {
     });
   }
 
-  // 4. Non-ASCII / decorative symbols / emojis
-  const nonAsciiMatches = text.match(/[^\x00-\x7F\u2013\u2014\u2018\u2019\u201C\u201D\u2022]/g) ?? [];
+  // 4. Non-ASCII / decorative symbols / emojis / PDF ligatures
+  const ligatureMatches = text.match(/[\uFB00-\uFB06]/g) ?? [];
+  if (ligatureMatches.length > 0) {
+    issues.push({
+      code: "PDF_LIGATURES",
+      severity: "medium",
+      message: "Detected PDF ligature characters (ﬁ, ﬂ, ﬀ) that break keyword indexing in older parsers.",
+      count: ligatureMatches.length,
+    });
+  }
+
+  const nonAsciiMatches = text.match(/[^\x00-\x7F\u2013\u2014\u2018\u2019\u201C\u201D\u2022\uFB00-\uFB06]/g) ?? [];
   if (nonAsciiMatches.length > 0) {
     issues.push({
       code: "SPECIAL_CHARS",
       severity: "medium",
       message: "Detected non-standard Unicode symbols or icons that can render as garbled characters in legacy ATS.",
       count: nonAsciiMatches.length,
+    });
+  }
+
+  // 5. Season-based dates (e.g., "Summer 2024") that fail tenure calculation
+  const seasonDates = text.match(/\b(spring|summer|fall|autumn|winter)\s+\d{4}\b/gi) ?? [];
+  if (seasonDates.length > 0) {
+    issues.push({
+      code: "SEASON_DATES",
+      severity: "medium",
+      message: "Detected season-based dates (e.g., 'Summer 2024'); use MM/YYYY so Workday/Taleo can compute tenure.",
+      count: seasonDates.length,
     });
   }
 

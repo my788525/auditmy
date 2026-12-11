@@ -20,6 +20,7 @@ const NEUTRAL_LABELS = [
 ];
 
 const RED_FLAG_TERMS = ["fired", "terminated", "toxic", "unfair", "lawsuit", "conflict", "hate"];
+const PROTECTED_DISCLOSURE_TERMS = ["surgery", "diagnosis", "depression", "pregnancy", "divorce", "illness", "cancer"];
 
 export function frameCareerGap(gapText: string): GapFrameResult {
   const text = gapText.trim();
@@ -38,6 +39,7 @@ export function frameCareerGap(gapText: string): GapFrameResult {
   const hasDateRange = /\b(0?[1-9]|1[0-2])\/\d{4}\b|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{4}\b|\b20\d{2}\s*[-–]\s*(20\d{2}|present)\b/i.test(text);
   const hasNeutralLabel = NEUTRAL_LABELS.some((label) => lower.includes(label));
   const redFlags = RED_FLAG_TERMS.filter((term) => new RegExp(`\\b${term}\\b`, "i").test(lower));
+  const protectedDisclosures = PROTECTED_DISCLOSURE_TERMS.filter((term) => new RegExp(`\\b${term}\\b`, "i").test(lower));
 
   const suggestions: string[] = [];
   if (!hasDateRange) {
@@ -48,6 +50,9 @@ export function frameCareerGap(gapText: string): GapFrameResult {
   }
   if (redFlags.length > 0) {
     suggestions.push(`Remove charged terms (${redFlags.join(", ")}) and replace with objective, forward-looking phrasing.`);
+  }
+  if (protectedDisclosures.length > 0) {
+    suggestions.push(`Omit personal medical/family details (${protectedDisclosures.join(", ")}) under EEOC privacy best practices; use 'Family Caregiving' or 'Planned Sabbatical'.`);
   }
   if (suggestions.length === 0) {
     suggestions.push("Framing looks clean, neutral, and ATS-ready.");
