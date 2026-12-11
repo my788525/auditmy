@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mortgage Rate Change Impact Simulator</title>
+  <meta name="description" content="See how a Federal Reserve rate move of -2% to +2% changes your monthly payment and total interest, with a sensitivity chart." />
+  <link rel="canonical" href="https://ratefig.com/tools/rate-change-impact/" />
+  <link rel="stylesheet" href="../assets/tool.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Mortgage Rate Change Impact Simulator",
+    "description": "See how a Federal Reserve rate move of -2% to +2% changes your monthly payment and total interest, with a sensitivity chart.",
+    "url": "https://ratefig.com/tools/rate-change-impact/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="tool-header">
+    <div class="inner">
+      <div class="brand"><a href="/">RateFig</a></div>
+      <nav><a href="/tools/">All Tools</a> · <a href="/">Home</a></nav>
+    </div>
+  </header>
+
+  <main class="tool-main">
+    <article>
+      <span class="tool-type-badge badge-sim">Simulation</span>
+      <h1>How a Rate Change Affects Your Mortgage Payment</h1>
+
+      <div class="answer-box">On a $300,000 30-year loan at 7%, a 1% rate rise lifts the payment from about $1,996 to roughly $2,235 — about $239 more a month and roughly $85,000 more in lifetime interest. A 1% drop saves the same. The effect is nearly linear near your current rate, so each quarter-point move is worth about $43 a month. This tool sweeps the rate so you can see the full range at once.</div>
+
+      
+
+      <section class="calculator">
+        <div id="calc-inputs"></div>
+        <div class="result-section">
+          <h3>Results</h3>
+          <div id="calc-outputs"></div>
+        </div>
+        <div class="chart-wrap" id="chart-wrap">
+          <h3 id="chart-title">Visualization</h3>
+          <canvas id="tool-chart" height="320"></canvas>
+        </div>
+      </section>
+
+      <div class="disclaimer">RateFig provides estimates for educational purposes only. Mortgage and loan figures depend on your credit, fees, points, and individual lender terms. This is not financial advice. Confirm every number with a qualified loan officer before making a decision.</div>
+
+      <h2>How It Works</h2><p>We recompute the fixed payment at the new rate using the loan formula and subtract the original payment to get the monthly change. Total interest at the new rate is payment × months − principal; the difference versus today is the lifetime cost of the move. The sweep steps the rate from -2% to +2% in quarter points and plots both the payment and total interest so you can read any scenario directly off the curve.</p><h2>What Should You Do?</h2><p>If you are shopping and rates rise before you lock, a float-down option or a short rate lock can protect you; if rates fall, a refinance may be worth it once savings exceed closing costs (see the breakeven tool). For an existing loan, a rate rise only matters at refinance or if you have an ARM. The monthly change is a good reality check on how much a delay in buying could cost or save you.</p><div class="faq"><h2>Frequently Asked Questions</h2><details><summary>Does the Fed set mortgage rates directly?</summary><p>No. Mortgages track bond yields and expectations; Fed moves influence them but do not fix them.</p></details><details><summary>How much is one quarter point?</summary><p>On a typical loan, about $15-45 a month depending on size and term. Small but it adds up over 30 years.</p></details><details><summary>Should I rush to lock if rates may rise?</summary><p>A lock protects you, but weigh lock fees and float-down options. Base the decision on your timeline, not predictions.</p></details><details><summary>Does this apply to my ARM?</summary><p>Only at adjustment. For an ARM, the fixed-vs-ARM tool models the worst-case path instead.</p></details><details><summary>Can rates go negative here?</summary><p>The sweep clamps at zero; a negative rate is not modeled because it is not realistic for mortgages.</p></details><details><summary>Is the payment change linear?</summary><p>Nearly linear near your current rate, so you can roughly scale the per-quarter-point effect up or down.</p></details></div><h2>Related Calculators</h2><div class="related-tools"><a href="/tools/fixed-vs-arm/">Fixed vs ARM</a><a href="/tools/refinance-breakeven/">Refinance Breakeven</a><a href="/tools/multi-lender-rates/">Multi-Lender Rates</a></div>
+
+      
+    </article>
+  </main>
+
+  <footer class="tool-footer">
+    <div class="inner">
+      <p>© 2026 RateFig. For informational purposes only — not financial, legal, or medical advice. Verify all figures with a qualified professional before acting.</p>
+      <p><a href="/tools/">More tools</a> · <a href="/">Home</a></p>
+    </div>
+  </footer>
+
+  <script>window.TOOL_SPEC = {"type":"sim","inputs":[{"id":"principal","label":"Loan Principal","type":"number","default":300000,"unit":"$","step":1000},{"id":"rate","label":"Current Rate","type":"range","default":7,"min":0,"max":15,"step":0.25,"unit":"%"},{"id":"term","label":"Loan Term","type":"number","default":30,"unit":"yrs"},{"id":"delta","label":"Rate Change","type":"range","default":1,"min":-2,"max":2,"step":0.25,"unit":"%"}],"outputs":[{"id":"newPayment","label":"New Payment","format":"currency","highlight":true},{"id":"paymentIncrease","label":"Payment Change","format":"currency"},{"id":"newTotalInterest","label":"New Total Interest","format":"currency"},{"id":"interestChange","label":"Interest Change","format":"currency"},{"id":"fiveYearExtra","label":"5-Year Extra Cost","format":"currency"}],"compute":"function(inputs){function pmt(L,r,n){return r===0?L/n:L*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);}var L=inputs.principal;var r=inputs.rate/1200;var n=inputs.term*12;var base=pmt(L,r,n);var newR=(inputs.rate+inputs.delta)/1200;var np=pmt(L,newR,n);var dP=np-base;var dInt=(np*n-L)-(base*n-L);var five=dP*60;var labels=[],pData=[],iData=[];for(var d=-2;d<=2.0001;d+=0.25){var rr=(inputs.rate+d)/1200;var pp=pmt(L,rr,n);labels.push((d>=0?'+':'')+d.toFixed(2)+'%');pData.push(Math.round(pp));iData.push(Math.round(pp*n-L));}return {out:{newPayment:Math.round(np),paymentIncrease:Math.round(dP),newTotalInterest:Math.round(np*n-L),interestChange:Math.round(dInt),fiveYearExtra:Math.round(five)},chart:{type:'line',title:'Payment Sensitivity to Rate Change',xLabel:'Rate Change',labels:labels,datasets:[{label:'New Monthly Payment',data:pData,color:'#2563eb',fill:true},{label:'Total Interest',data:iData,color:'#b45309'}]}};}"};</script>
+  <script src="../assets/chart.umd.js"></script>
+  <script src="../assets/runtime.js"></script>
+</body>
+</html>

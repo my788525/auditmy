@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mortgage Extra Payment Simulator</title>
+  <meta name="description" content="Simulate paying extra each month on your mortgage: see the payoff date move up and interest saved, with a balance chart." />
+  <link rel="canonical" href="https://ratefig.com/tools/extra-payment-sim/" />
+  <link rel="stylesheet" href="../assets/tool.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Mortgage Extra Payment Simulator",
+    "description": "Simulate paying extra each month on your mortgage: see the payoff date move up and interest saved, with a balance chart.",
+    "url": "https://ratefig.com/tools/extra-payment-sim/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="tool-header">
+    <div class="inner">
+      <div class="brand"><a href="/">RateFig</a></div>
+      <nav><a href="/tools/">All Tools</a> · <a href="/">Home</a></nav>
+    </div>
+  </header>
+
+  <main class="tool-main">
+    <article>
+      <span class="tool-type-badge badge-sim">Simulation</span>
+      <h1>How Extra Mortgage Payments Save Interest and Time</h1>
+
+      <div class="answer-box">On a $300,000 loan at 7% over 30 years, adding $200 a month pays it off about 5 years early and saves roughly $94,000 in interest. The effect is front-loaded because extra principal immediately stops accruing interest. Use the slider to find the extra payment that fits your budget; even $50 helps. A one-time lump sum at the start compounds those savings from day one.</div>
+
+      
+
+      <section class="calculator">
+        <div id="calc-inputs"></div>
+        <div class="result-section">
+          <h3>Results</h3>
+          <div id="calc-outputs"></div>
+        </div>
+        <div class="chart-wrap" id="chart-wrap">
+          <h3 id="chart-title">Visualization</h3>
+          <canvas id="tool-chart" height="320"></canvas>
+        </div>
+      </section>
+
+      <div class="disclaimer">RateFig provides estimates for educational purposes only. Mortgage and loan figures depend on your credit, fees, points, and individual lender terms. This is not financial advice. Confirm every number with a qualified loan officer before making a decision.</div>
+
+      <h2>How It Works</h2><p>We simulate month by month. Each month, interest charges the current balance at the monthly rate, and the rest of your payment (base plus extra, minus the one-time lump sum applied first) reduces principal. Because the balance falls faster, later months accrue less interest, so the loan ends early. Standard interest is the base payment times 360 minus principal; the saving is the difference. The chart tracks the balance under both plans so you can see the gap widen.</p><h2>What Should You Do?</h2><p>Direct extra payments to principal, not future escrow, and confirm there is no prepayment penalty. Biweekly payments (26 half-payments a year) mimic an extra monthly payment and are an easy habit. Apply raises or tax refunds as one-time lumps for a big early hit. Keep the extra affordable — it is better to pay a steady, sustainable amount than to overcommit and stop.</p><div class="faq"><h2>Frequently Asked Questions</h2><details><summary>Should the extra go to principal?</summary><p>Yes, specify it as a principal reduction. Otherwise the lender may treat it as a prepaid future payment, which saves little.</p></details><details><summary>Is one-time or monthly better?</summary><p>A one-time lump early saves the most because it stops interest on that principal for the whole term; monthly is easier to sustain.</p></details><details><summary>What if my budget is tight?</summary><p>Even $25-50 a month shortens the loan and cuts interest. Consistency matters more than amount.</p></details><details><summary>Does this beat investing the extra?</summary><p>The saved interest is a guaranteed return equal to your mortgage rate after tax. Compare with your after-tax investment return.</p></details><details><summary>Will my payment change?</summary><p>No, your required payment stays the same; you simply send more. The loan just ends sooner.</p></details><details><summary>Can I use this for other loans?</summary><p>Yes, any fixed amortizing loan works; just enter its balance, rate, and term.</p></details></div><h2>Related Calculators</h2><div class="related-tools"><a href="/tools/payoff-time-reverse/">Payoff Time Reverse</a><a href="/tools/15-vs-30-mortgage/">15 vs 30 Year Mortgage</a><a href="/tools/refinance-breakeven/">Refinance Breakeven</a></div>
+
+      
+    </article>
+  </main>
+
+  <footer class="tool-footer">
+    <div class="inner">
+      <p>© 2026 RateFig. For informational purposes only — not financial, legal, or medical advice. Verify all figures with a qualified professional before acting.</p>
+      <p><a href="/tools/">More tools</a> · <a href="/">Home</a></p>
+    </div>
+  </footer>
+
+  <script>window.TOOL_SPEC = {"type":"sim","inputs":[{"id":"principal","label":"Loan Principal","type":"number","default":300000,"unit":"$","step":1000},{"id":"rate","label":"Interest Rate","type":"range","default":7,"min":0,"max":15,"step":0.25,"unit":"%"},{"id":"term","label":"Loan Term","type":"number","default":30,"unit":"yrs"},{"id":"extra","label":"Extra Monthly","type":"number","default":200,"unit":"$","optional":true,"step":25},{"id":"onetime","label":"One-Time Extra","type":"number","default":0,"unit":"$","optional":true,"step":1000}],"outputs":[{"id":"newMonths","label":"New Payoff Months","format":"number","highlight":true},{"id":"monthsSaved","label":"Months Saved","format":"number"},{"id":"yearsSaved","label":"Years Saved","format":"number","decimals":1},{"id":"stdInterest","label":"Standard Interest","format":"currency"},{"id":"extraInterest","label":"Interest With Extra","format":"currency"},{"id":"interestSaved","label":"Interest Saved","format":"currency"},{"id":"extraPayment","label":"Extra Payment","format":"currency"}],"compute":"function(inputs){function pmt(L,r,n){return r===0?L/n:L*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);}var L=inputs.principal;var r=inputs.rate/1200;var n=inputs.term*12;var base=pmt(L,r,n);var extra=inputs.extra||0;var one=inputs.onetime||0;var stdInt=base*n-L;var labels=[];for(var y=0;y<=inputs.term;y++)labels.push('Y'+y);var bStd=[];for(var y=0;y<=inputs.term;y++){var mm=y*12;var b=r===0?L-base*mm:L*Math.pow(1+r,mm)-base*(Math.pow(1+r,mm)-1)/r;if(b<0)b=0;bStd.push(Math.round(b));}var bal=L-one;var m=0;var eInt=0;var bExt=[];for(var y=0;y<=inputs.term;y++){bExt.push(Math.round(bal>0?bal:0));for(var k=0;k<12&&bal>0;k++){m++;var pay=base+extra;var intr=bal*r;var prin=pay-intr;if(prin>bal)prin=bal;bal-=prin;eInt+=intr;}}return {out:{newMonths:m,monthsSaved:n-m,yearsSaved:((n-m)/12),stdInterest:Math.round(stdInt),extraInterest:Math.round(eInt),interestSaved:Math.round(stdInt-eInt),extraPayment:Math.round(extra)},chart:{type:'line',title:'Loan Balance: Standard vs Extra Payments',xLabel:'Year',labels:labels,datasets:[{label:'With Extra Payments',data:bExt,color:'#16a34a',fill:true},{label:'Standard',data:bStd,color:'#b45309'}]}};}"};</script>
+  <script src="../assets/chart.umd.js"></script>
+  <script src="../assets/runtime.js"></script>
+</body>
+</html>

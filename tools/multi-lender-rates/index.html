@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multi-Lender Mortgage Rate Comparison</title>
+  <meta name="description" content="Enter five lender rates and fees to rank total 10-year cost, APR, and monthly payment, with a comparison chart." />
+  <link rel="canonical" href="https://ratefig.com/tools/multi-lender-rates/" />
+  <link rel="stylesheet" href="../assets/tool.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Multi-Lender Mortgage Rate Comparison",
+    "description": "Enter five lender rates and fees to rank total 10-year cost, APR, and monthly payment, with a comparison chart.",
+    "url": "https://ratefig.com/tools/multi-lender-rates/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="tool-header">
+    <div class="inner">
+      <div class="brand"><a href="/">RateFig</a></div>
+      <nav><a href="/tools/">All Tools</a> · <a href="/">Home</a></nav>
+    </div>
+  </header>
+
+  <main class="tool-main">
+    <article>
+      <span class="tool-type-badge badge-compare">Comparison Tool</span>
+      <h1>Compare Mortgage Lenders Side by Side</h1>
+
+      <div class="answer-box">On a $300,000 loan, lender rates from 6.50% to 7.50% swing the 10-year cost by roughly $40,000, and upfront fees shift the ranking further. The cheapest lender is the one with the lowest combination of rate and fees over your planned hold, not just the lowest advertised rate. This tool ranks five lenders by total 10-year cost and shows each APR so you can see the real price including fees.</div>
+
+      
+
+      <section class="calculator">
+        <div id="calc-inputs"></div>
+        <div class="result-section">
+          <h3>Results</h3>
+          <div id="calc-outputs"></div>
+        </div>
+        <div class="chart-wrap" id="chart-wrap">
+          <h3 id="chart-title">Visualization</h3>
+          <canvas id="tool-chart" height="320"></canvas>
+        </div>
+      </section>
+
+      <div class="disclaimer">RateFig provides estimates for educational purposes only. Mortgage and loan figures depend on your credit, fees, points, and individual lender terms. This is not financial advice. Confirm every number with a qualified loan officer before making a decision.</div>
+
+      <h2>How It Works</h2><p>For each lender we compute the monthly payment at its rate, the total interest over the term, and the APR. APR solves for the rate whose present value of the payments equals the loan proceeds (principal minus upfront fees), so it captures both rate and fees in one number. We rank lenders by 10-year cost (120 payments plus fees), which is the right yardstick if you expect to refinance or move within a decade; over 30 years the lowest rate eventually dominates.</p><h2>What Should You Do?</h2><p>Get every quote on the same day, since rates move daily, and insist on the same loan type and points so the comparison is fair. A lender with a slightly higher rate but zero fees can beat a low-rate lender with big fees if you will not hold the loan long. Ask each lender for a written Loan Estimate and compare the APR column directly. Negotiate: tell lenders you are comparison shopping — they often sharpen their offer.</p><div class="faq"><h2>Frequently Asked Questions</h2><details><summary>Why does APR matter more than the rate?</summary><p>APR folds upfront fees into the cost, so a low rate with high fees can be pricier than a slightly higher rate with low fees.</p></details><details><summary>Should I always pick the lowest 10-year cost?</summary><p>If you will refinance or move within 10 years, yes. If you stay 30 years, the lowest rate usually wins despite fees.</p></details><details><summary>Are these five rates realistic?</summary><p>They are placeholders. Enter the actual quotes you receive; the tool ranks whatever numbers you input.</p></details><details><summary>What fees are included?</summary><p>The optional fee inputs stand in for origination, discount points, and other lender charges paid at closing.</p></details><details><summary>How many lenders should I check?</summary><p>Three to five is plenty. More rarely changes the answer and adds paperwork.</p></details><details><summary>Can I trust online advertised rates?</summary><p>They are often teaser rates for ideal profiles. Your real rate depends on credit, loan size, and equity.</p></details></div><h2>Related Calculators</h2><div class="related-tools"><a href="/tools/interest-rate-reverse/">Interest Rate Reverse</a><a href="/tools/rate-change-impact/">Rate Change Impact</a><a href="/tools/refinance-breakeven/">Refinance Breakeven</a></div>
+
+      
+    </article>
+  </main>
+
+  <footer class="tool-footer">
+    <div class="inner">
+      <p>© 2026 RateFig. For informational purposes only — not financial, legal, or medical advice. Verify all figures with a qualified professional before acting.</p>
+      <p><a href="/tools/">More tools</a> · <a href="/">Home</a></p>
+    </div>
+  </footer>
+
+  <script>window.TOOL_SPEC = {"type":"compare","inputs":[{"id":"principal","label":"Loan Principal","type":"number","default":300000,"unit":"$","step":1000},{"id":"term","label":"Loan Term","type":"number","default":30,"unit":"yrs"},{"id":"rA","label":"Bank A Rate","type":"range","default":6.5,"min":0,"max":15,"step":0.25,"unit":"%"},{"id":"rB","label":"Bank B Rate","type":"range","default":6.75,"min":0,"max":15,"step":0.25,"unit":"%"},{"id":"rC","label":"Bank C Rate","type":"range","default":7,"min":0,"max":15,"step":0.25,"unit":"%"},{"id":"rD","label":"Bank D Rate","type":"range","default":7.25,"min":0,"max":15,"step":0.25,"unit":"%"},{"id":"rE","label":"Bank E Rate","type":"range","default":7.5,"min":0,"max":15,"step":0.25,"unit":"%"},{"id":"fA","label":"Bank A Fee","type":"number","default":0,"unit":"$","optional":true,"step":500},{"id":"fB","label":"Bank B Fee","type":"number","default":0,"unit":"$","optional":true,"step":500},{"id":"fC","label":"Bank C Fee","type":"number","default":0,"unit":"$","optional":true,"step":500},{"id":"fD","label":"Bank D Fee","type":"number","default":0,"unit":"$","optional":true,"step":500},{"id":"fE","label":"Bank E Fee","type":"number","default":0,"unit":"$","optional":true,"step":500}],"outputs":[{"id":"bestLender","label":"Best Lender","format":"plain","highlight":true},{"id":"bestRate","label":"Best Rate","format":"percent","decimals":2},{"id":"bestAPR","label":"Best APR","format":"percent","decimals":2},{"id":"best10yr","label":"Best 10-Year Cost","format":"currency"},{"id":"saveVsWorst","label":"Saved vs Worst","format":"currency"}],"compute":"function(inputs){function pmt(L,r,n){return r===0?L/n:L*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);}var L=inputs.principal;var n=inputs.term*12;var rates=[inputs.rA,inputs.rB,inputs.rC,inputs.rD,inputs.rE];var fees=[inputs.fA||0,inputs.fB||0,inputs.fC||0,inputs.fD||0,inputs.fE||0];var names=['Bank A','Bank B','Bank C','Bank D','Bank E'];function apr(L,fee,payment,n){var lo=0,hi=0.3;for(var i=0;i<300;i++){var mid=(lo+hi)/2;var pv=mid===0?payment*n:payment*((Math.pow(1+mid,n)-1)/(mid*Math.pow(1+mid,n)));if(pv>L-fee)lo=mid;else hi=mid;}return mid*12*100;}var rows=rates.map(function(rt,i){var r=rt/1200;var p=pmt(L,r,n);var ti=p*n-L;var a=apr(L,fees[i],p,n);var ten=p*120+fees[i];return {name:names[i],rate:rt,payment:p,ti:ti,apr:a,ten:ten};});var best=rows.slice().sort(function(x,y){return x.ten-y.ten;})[0];var worst=rows.slice().sort(function(x,y){return y.ten-x.ten;})[0];var labels=names,data=rows.map(function(x){return Math.round(x.ten);});return {out:{bestLender:best.name,bestRate:best.rate,bestAPR:best.apr,best10yr:Math.round(best.ten),saveVsWorst:Math.round(worst.ten-best.ten)},chart:{type:'bar',title:'10-Year Cost by Lender (Rate + Fees)',xLabel:'Lender',labels:labels,datasets:[{label:'10-Year Cost',data:data,color:'#2563eb',fill:true}]}};}"};</script>
+  <script src="../assets/chart.umd.js"></script>
+  <script src="../assets/runtime.js"></script>
+</body>
+</html>

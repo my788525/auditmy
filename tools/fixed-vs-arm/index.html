@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fixed vs ARM Mortgage Comparison</title>
+  <meta name="description" content="Compare a fixed-rate mortgage with a 5/1 ARM, including worst-case payments and cumulative interest over your planned hold, with a chart." />
+  <link rel="canonical" href="https://ratefig.com/tools/fixed-vs-arm/" />
+  <link rel="stylesheet" href="../assets/tool.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Fixed vs ARM Mortgage Comparison",
+    "description": "Compare a fixed-rate mortgage with a 5/1 ARM, including worst-case payments and cumulative interest over your planned hold, with a chart.",
+    "url": "https://ratefig.com/tools/fixed-vs-arm/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="tool-header">
+    <div class="inner">
+      <div class="brand"><a href="/">RateFig</a></div>
+      <nav><a href="/tools/">All Tools</a> · <a href="/">Home</a></nav>
+    </div>
+  </header>
+
+  <main class="tool-main">
+    <article>
+      <span class="tool-type-badge badge-compare">Comparison Tool</span>
+      <h1>Fixed-Rate vs Adjustable-Rate Mortgage Comparison</h1>
+
+      <div class="answer-box">On a $300,000 loan, a 7% fixed payment is about $1,996, while a 5/1 ARM starting at 6% begins near $1,799 and can rise each year after year five by up to 2%, capped 5% above start (to 11%). If you sell after 7 years, the ARM often costs less in total interest, but its payment could climb toward $2,600 in a rising-rate path. ARMs reward short stays; fixed rates reward long ones and predictability.</div>
+
+      
+
+      <section class="calculator">
+        <div id="calc-inputs"></div>
+        <div class="result-section">
+          <h3>Results</h3>
+          <div id="calc-outputs"></div>
+        </div>
+        <div class="chart-wrap" id="chart-wrap">
+          <h3 id="chart-title">Visualization</h3>
+          <canvas id="tool-chart" height="320"></canvas>
+        </div>
+      </section>
+
+      <div class="disclaimer">RateFig provides estimates for educational purposes only. Mortgage and loan figures depend on your credit, fees, points, and individual lender terms. This is not financial advice. Confirm every number with a qualified loan officer before making a decision.</div>
+
+      <h2>How It Works</h2><p>The fixed loan uses one rate for the whole hold. The ARM holds its start rate for the fixed period, then steps up by the annual cap each year (here 2%) until it hits the lifetime cap (start + 5%). We re-amortize the remaining balance at each new rate month by month. Cumulative interest is summed along the way. This models the contractual worst-case step path; real ARMs (such as 5/1) usually adjust to an index plus margin, which can be lower, but the cap path shows your downside.</p><h2>What Should You Do?</h2><p>An ARM makes sense when you will move or refinance before the fixed period ends and rate trends are uncertain — you capture the lower start rate and exit before big adjustments. A fixed rate suits long stays and anyone who loses sleep over payment risk. Always read the ARM&#39;s index, margin, adjustment frequency, and caps in the note; the worst-case payment shown here is the number to make sure you could still afford.</p><div class="faq"><h2>Frequently Asked Questions</h2><details><summary>What does 5/1 ARM mean?</summary><p>The rate is fixed for 5 years, then adjusts once a year (the 1) based on an index plus a margin, subject to caps.</p></details><details><summary>Why is the ARM start rate lower?</summary><p>The lender takes less risk early because the rate can rise later, so they price the intro period below the fixed loan.</p></details><details><summary>Could my payment really hit the worst case?</summary><p>Only if rates rise every year by the cap. It is unlikely but possible; the worst-case figure tells you your ceiling.</p></details><details><summary>Should I take an ARM if I stay long?</summary><p>Risky. After the fixed period your payment can climb for years. A fixed loan is safer for long holds.</p></details><details><summary>Do extra payments help an ARM?</summary><p>Yes — lowering the balance before adjustments reduces the dollars affected by each rate change.</p></details><details><summary>How do I compare true cost?</summary><p>Compare the start payment, the worst-case payment, and total interest over your real planned hold, not just the headline rate.</p></details></div><h2>Related Calculators</h2><div class="related-tools"><a href="/tools/rate-change-impact/">Rate Change Impact</a><a href="/tools/15-vs-30-mortgage/">15 vs 30 Year Mortgage</a><a href="/tools/refinance-breakeven/">Refinance Breakeven</a></div>
+
+      
+    </article>
+  </main>
+
+  <footer class="tool-footer">
+    <div class="inner">
+      <p>© 2026 RateFig. For informational purposes only — not financial, legal, or medical advice. Verify all figures with a qualified professional before acting.</p>
+      <p><a href="/tools/">More tools</a> · <a href="/">Home</a></p>
+    </div>
+  </footer>
+
+  <script>window.TOOL_SPEC = {"type":"compare","inputs":[{"id":"principal","label":"Loan Principal","type":"number","default":300000,"unit":"$","step":1000},{"id":"fixedRate","label":"Fixed Rate","type":"range","default":7,"min":0,"max":15,"step":0.25,"unit":"%"},{"id":"armInit","label":"ARM Initial Rate","type":"range","default":6,"min":0,"max":15,"step":0.25,"unit":"%"},{"id":"armCap","label":"Annual Rate Cap","type":"range","default":2,"min":0,"max":5,"step":0.5,"unit":"%"},{"id":"lifeCap","label":"Lifetime Cap","type":"range","default":5,"min":0,"max":10,"step":0.5,"unit":"%"},{"id":"armFixedYrs","label":"ARM Fixed Years","type":"number","default":5,"unit":"yrs"},{"id":"holdYears","label":"Planned Hold Years","type":"number","default":7,"unit":"yrs"}],"outputs":[{"id":"fixedPayment","label":"Fixed Payment","format":"currency"},{"id":"armInitPayment","label":"ARM Start Payment","format":"currency"},{"id":"armMaxPayment","label":"ARM Worst-Case Payment","format":"currency","highlight":true},{"id":"fixedInt","label":"Fixed Interest (Hold)","format":"currency"},{"id":"armInt","label":"ARM Interest (Hold)","format":"currency"},{"id":"armBal","label":"ARM Balance at Sale","format":"currency"}],"compute":"function(inputs){function pmt(L,r,n){return r===0?L/n:L*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);}function sim(L,rateFn,months){var bal=L,cum=0,sched=[];for(var m=1;m<=months;m++){var mr=rateFn(m)/1200;var pay=pmt(bal,mr,Math.max(months-m+1,1));if(pay>bal+bal*mr)pay=bal+bal*mr;var intr=bal*mr;var prin=pay-intr;if(prin>bal)prin=bal;bal-=prin;cum+=intr;sched.push(cum);if(bal<=0.01)break;}return {bal:bal,cum:cum,sched:sched};}var L=inputs.principal;var fixedY=inputs.armFixedYrs||5;var lifeCap=inputs.lifeCap||5;var cap=inputs.armCap||2;var hold=inputs.holdYears;var months=hold*12;function armRate(m){var yr=Math.ceil(m/12);if(yr<=fixedY)return inputs.armInit;var steps=yr-fixedY;var rt=inputs.armInit+cap*steps;var max=inputs.armInit+lifeCap;if(rt>max)rt=max;return rt;}var f=sim(L,function(m){return inputs.fixedRate;},months);var a=sim(L,armRate,months);var labels=[],fC=[],aC=[];for(var y=1;y<=hold;y++){labels.push('Y'+y);var idx=y*12-1;fC.push(Math.round(f.sched[Math.min(idx,f.sched.length-1)]));aC.push(Math.round(a.sched[Math.min(idx,a.sched.length-1)]));}var maxRate=inputs.armInit+lifeCap;var maxP=pmt(L,maxRate/1200,360);return {out:{fixedPayment:Math.round(pmt(L,inputs.fixedRate/1200,360)),armInitPayment:Math.round(pmt(L,inputs.armInit/1200,360)),armMaxPayment:Math.round(maxP),fixedInt:Math.round(f.cum),armInt:Math.round(a.cum),armBal:Math.round(a.bal)},chart:{type:'line',title:'Cumulative Interest: Fixed vs ARM (Hold '+hold+' Yrs)',xLabel:'Year',labels:labels,datasets:[{label:'Fixed Rate',data:fC,color:'#2563eb',fill:true},{label:'ARM',data:aC,color:'#b45309'}]}};}"};</script>
+  <script src="../assets/chart.umd.js"></script>
+  <script src="../assets/runtime.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_model": "ratefig_mortgage_amortization_tools",
+  "name_for_human": "RateFig Mortgage Principal Curtailment Suite",
+  "description_for_model": "Mortgage principal curtailment modeling tools calculating exact interest savings and term shortening from lump-sum payments.",
+  "description_for_human": "Mortgage principal curtailment modeling tools calculating exact interest savings and term shortening",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://ratefig.com/openapi.json"
+  },
+  "logo_url": "https://ratefig.com/favicon.ico",
+  "contact_email": "support@ratefig.com",
+  "legal_info_url": "https://ratefig.com/terms/"
+}

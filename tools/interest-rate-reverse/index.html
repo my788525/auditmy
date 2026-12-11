@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interest Rate Calculator from Total Interest Paid</title>
+  <meta name="description" content="Reverse rate calculator: set the total interest you are willing to pay and find the rate needed, with a payment and savings comparison." />
+  <link rel="canonical" href="https://ratefig.com/tools/interest-rate-reverse/" />
+  <link rel="stylesheet" href="../assets/tool.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Interest Rate Calculator from Total Interest Paid",
+    "description": "Reverse rate calculator: set the total interest you are willing to pay and find the rate needed, with a payment and savings comparison.",
+    "url": "https://ratefig.com/tools/interest-rate-reverse/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="tool-header">
+    <div class="inner">
+      <div class="brand"><a href="/">RateFig</a></div>
+      <nav><a href="/tools/">All Tools</a> · <a href="/">Home</a></nav>
+    </div>
+  </header>
+
+  <main class="tool-main">
+    <article>
+      <span class="tool-type-badge badge-reverse">Reverse Calculator</span>
+      <h1>What Interest Rate Gives the Total Interest I Want to Pay</h1>
+
+      <div class="answer-box">On a $300,000 loan over 30 years, paying exactly $200,000 in total interest implies a rate of about 5.19%. That is well below typical recent market rates, so reaching it would require a strong credit profile, points, or a shorter term. Compared with a 7% loan (which costs about $418,000 in interest), hitting 5.19% would save roughly $218,000. The calculator finds the rate by solving the amortization formula backwards for the rate.</div>
+
+      
+
+      <section class="calculator">
+        <div id="calc-inputs"></div>
+        <div class="result-section">
+          <h3>Results</h3>
+          <div id="calc-outputs"></div>
+        </div>
+        <div class="chart-wrap" id="chart-wrap">
+          <h3 id="chart-title">Visualization</h3>
+          <canvas id="tool-chart" height="320"></canvas>
+        </div>
+      </section>
+
+      <div class="disclaimer">RateFig provides estimates for educational purposes only. Mortgage and loan figures depend on your credit, fees, points, and individual lender terms. This is not financial advice. Confirm every number with a qualified loan officer before making a decision.</div>
+
+      <h2>How It Works</h2><p>Total interest equals all payments minus principal: n×P − L, where the payment P itself depends on the rate. Setting n×P(r) − L = target and solving for r has no closed form, so we use bisection: we test monthly rates between 0% and 60%, compute the payment at each, and narrow in until the implied total interest matches your target. The required annual rate is that monthly rate times 12. The curve charts total interest across nearby rates so you can see how sensitive the cost is.</p><h2>What Should You Do?</h2><p>If the required rate is far below what lenders quote, you have three realistic levers: improve your credit score, pay discount points to buy the rate down, or shorten the term. A shorter term raises the payment but can drop the rate and slashes total interest. Get written rate quotes from at least three lenders and compare the APR, not just the advertised note rate, because fees change the real cost.</p><div class="faq"><h2>Frequently Asked Questions</h2><details><summary>Why is my required rate so low?</summary><p>A small total-interest target means you want to pay back close to principal only, which needs a very low rate. Market rates may simply not reach it without points or a short term.</p></details><details><summary>What are discount points?</summary><p>Points are upfront fees (about 1% of the loan per point) that lower your rate. They pay off only if you keep the loan long enough for the saved interest to exceed the fee.</p></details><details><summary>Does this account for fees?</summary><p>No, it solves on the note rate and principal only. Fees raise your effective APR, which you can compare with our multi-lender tool.</p></details><details><summary>How does credit score affect my rate?</summary><p>Higher scores typically earn lower rates. Even a 0.5% rate drop can save tens of thousands over 30 years.</p></details><details><summary>Is a shorter term always better?</summary><p>It saves interest but raises the monthly payment. Choose the shortest term whose payment you can comfortably afford.</p></details><details><summary>Should I trust this rate to shop?</summary><p>Use it as a target when negotiating, but final rates come from a formal lock with a specific lender.</p></details></div><h2>Related Calculators</h2><div class="related-tools"><a href="/tools/loan-amount-reverse/">Loan Amount Reverse</a><a href="/tools/multi-lender-rates/">Multi-Lender Rate Comparison</a><a href="/tools/rate-change-impact/">Rate Change Impact Simulator</a></div>
+
+      
+    </article>
+  </main>
+
+  <footer class="tool-footer">
+    <div class="inner">
+      <p>© 2026 RateFig. For informational purposes only — not financial, legal, or medical advice. Verify all figures with a qualified professional before acting.</p>
+      <p><a href="/tools/">More tools</a> · <a href="/">Home</a></p>
+    </div>
+  </footer>
+
+  <script>window.TOOL_SPEC = {"type":"reverse","inputs":[{"id":"principal","label":"Loan Principal","type":"number","default":300000,"unit":"$","step":1000},{"id":"term","label":"Loan Term","type":"number","default":30,"unit":"yrs"},{"id":"targetInterest","label":"Target Total Interest","type":"number","default":200000,"unit":"$","step":5000},{"id":"currentRate","label":"Current Market Rate","type":"number","default":7,"unit":"%","optional":true,"step":0.25}],"outputs":[{"id":"neededRate","label":"Required Rate","format":"percent","decimals":2,"highlight":true},{"id":"neededMonthlyRate","label":"Required Monthly Rate","format":"percent","decimals":4},{"id":"monthlyPayment","label":"Monthly Payment","format":"currency"},{"id":"interestSaved","label":"Interest Saved vs Current","format":"currency"},{"id":"targetTotalInterest","label":"Target Total Interest","format":"currency"}],"compute":"function(inputs){function pmt(L,r,n){return r===0?L/n:L*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);}var L=inputs.principal;var n=inputs.term*12;var TI=inputs.targetInterest;var targetP=(L+TI)/n;var lo=0,hi=0.05;for(var i=0;i<300;i++){var mid=(lo+hi)/2;var p=pmt(L,mid,n);if(p<targetP)lo=mid;else hi=mid;}var rm=mid;var annual=rm*12*100;var cur=inputs.currentRate||7;var curP=pmt(L,cur/1200,n);var curTI=curP*n-L;var saved=curTI-TI;var labels=[],data=[];for(var a=Math.max(annual-2,0.25);a<=annual+2.0001;a+=0.25){var rr=a/1200;var p2=pmt(L,rr,n);labels.push(a.toFixed(2)+'%');data.push(Math.round(p2*n-L));}return {out:{neededRate:annual,neededMonthlyRate:rm*100,monthlyPayment:Math.round(targetP),interestSaved:Math.round(saved),targetTotalInterest:Math.round(TI)},chart:{type:'line',title:'Total Interest vs Interest Rate',xLabel:'Annual Rate',labels:labels,datasets:[{label:'Total Interest',data:data,color:'#2563eb',fill:true}]}};}"};</script>
+  <script src="../assets/chart.umd.js"></script>
+  <script src="../assets/runtime.js"></script>
+</body>
+</html>

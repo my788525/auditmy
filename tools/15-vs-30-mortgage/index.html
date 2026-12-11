@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>15 Year vs 30 Year Mortgage Comparison</title>
+  <meta name="description" content="Compare 15-year and 30-year mortgages side by side: monthly payment, total interest, and lifetime savings, with a bar chart." />
+  <link rel="canonical" href="https://ratefig.com/tools/15-vs-30-mortgage/" />
+  <link rel="stylesheet" href="../assets/tool.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "15 Year vs 30 Year Mortgage Comparison",
+    "description": "Compare 15-year and 30-year mortgages side by side: monthly payment, total interest, and lifetime savings, with a bar chart.",
+    "url": "https://ratefig.com/tools/15-vs-30-mortgage/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="tool-header">
+    <div class="inner">
+      <div class="brand"><a href="/">RateFig</a></div>
+      <nav><a href="/tools/">All Tools</a> · <a href="/">Home</a></nav>
+    </div>
+  </header>
+
+  <main class="tool-main">
+    <article>
+      <span class="tool-type-badge badge-compare">Comparison Tool</span>
+      <h1>15-Year vs 30-Year Mortgage: Which Saves More</h1>
+
+      <div class="answer-box">On a $300,000 loan at 6% (15-year) vs 7% (30-year), the 15-year payment is about $2,532 versus roughly $1,996 on the 30-year, but the 15-year saves about $241,000 in total interest. The 30-year frees up cash flow now at a steep long-run cost. Pick the 15-year if the higher payment is comfortable and you value interest savings; pick the 30-year if you need the lower payment or can invest the difference at a higher return.</div>
+
+      
+
+      <section class="calculator">
+        <div id="calc-inputs"></div>
+        <div class="result-section">
+          <h3>Results</h3>
+          <div id="calc-outputs"></div>
+        </div>
+        <div class="chart-wrap" id="chart-wrap">
+          <h3 id="chart-title">Visualization</h3>
+          <canvas id="tool-chart" height="320"></canvas>
+        </div>
+      </section>
+
+      <div class="disclaimer">RateFig provides estimates for educational purposes only. Mortgage and loan figures depend on your credit, fees, points, and individual lender terms. This is not financial advice. Confirm every number with a qualified loan officer before making a decision.</div>
+
+      <h2>How It Works</h2><p>We compute each term&#39;s fixed payment with the loan formula using its own rate and month count (180 for 15-year, 360 for 30-year). Total interest is payment × months − principal for each. The difference is the lifetime savings of the shorter term. The chart groups the monthly payment and the total interest so you can see both the cash-flow gap now and the cost gap over time.</p><h2>What Should You Do?</h2><p>The 15-year loan is mathematically superior for interest, but only if the higher payment does not crowd out retirement savings or an emergency fund. A popular compromise: take the 30-year for flexibility but pay it like a 15-year when you can, stopping if cash gets tight. If you are confident you can earn more than the mortgage rate after tax in investments, the 30-year&#39;s lower payment can be put to work — but that requires discipline and acceptable risk.</p><div class="faq"><h2>Frequently Asked Questions</h2><details><summary>Why is the 15-year rate lower?</summary><p>Lenders view shorter terms as lower risk, so they usually price them with a lower rate than 30-year loans.</p></details><details><summary>Which builds equity faster?</summary><p>The 15-year, because more of each payment goes to principal early. You own the home outright in half the time.</p></details><details><summary>Can I take a 30-year and pay extra?</summary><p>Yes, and it mimics a 15-year while keeping flexibility. Our extra-payment simulator shows the exact effect.</p></details><details><summary>Does the lower 30-year payment help my ratios?</summary><p>Yes, the smaller payment improves your debt-to-income ratios, which can help you qualify for a larger loan.</p></details><details><summary>What about tax deductions?</summary><p>Both let you deduct mortgage interest, but the 15-year produces less deductible interest over time as the balance falls faster.</p></details><details><summary>Is the 15-year always the better deal?</summary><p>Not if the payment prevents you from saving or investing elsewhere. Match the term to your whole financial picture.</p></details></div><h2>Related Calculators</h2><div class="related-tools"><a href="/tools/extra-payment-sim/">Extra Payment Simulator</a><a href="/tools/loan-amount-reverse/">Loan Amount Reverse</a><a href="/tools/refinance-breakeven/">Refinance Breakeven</a></div>
+
+      
+    </article>
+  </main>
+
+  <footer class="tool-footer">
+    <div class="inner">
+      <p>© 2026 RateFig. For informational purposes only — not financial, legal, or medical advice. Verify all figures with a qualified professional before acting.</p>
+      <p><a href="/tools/">More tools</a> · <a href="/">Home</a></p>
+    </div>
+  </footer>
+
+  <script>window.TOOL_SPEC = {"type":"compare","inputs":[{"id":"principal","label":"Loan Principal","type":"number","default":300000,"unit":"$","step":1000},{"id":"rate15","label":"15-Year Rate","type":"range","default":6,"min":0,"max":15,"step":0.25,"unit":"%"},{"id":"rate30","label":"30-Year Rate","type":"range","default":7,"min":0,"max":15,"step":0.25,"unit":"%"},{"id":"extra","label":"Extra Monthly Payment","type":"number","default":0,"unit":"$","optional":true,"step":50}],"outputs":[{"id":"pay15","label":"15-Year Payment","format":"currency","highlight":true},{"id":"pay30","label":"30-Year Payment","format":"currency"},{"id":"int15","label":"15-Year Total Interest","format":"currency"},{"id":"int30","label":"30-Year Total Interest","format":"currency"},{"id":"save","label":"Interest Saved (15yr)","format":"currency"},{"id":"total30","label":"30-Year Total Repaid","format":"currency"}],"compute":"function(inputs){function pmt(L,r,n){return r===0?L/n:L*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);}var L=inputs.principal;var extra=inputs.extra||0;var P15=pmt(L,inputs.rate15/1200,180)+extra;var P30=pmt(L,inputs.rate30/1200,360)+extra;var ti15=P15*180-L;var ti30=P30*360-L;var save=ti30-ti15;return {out:{pay15:Math.round(P15),pay30:Math.round(P30),int15:Math.round(ti15),int30:Math.round(ti30),save:Math.round(save),total30:Math.round(P30*360)},chart:{type:'bar',title:'15-Year vs 30-Year Mortgage',xLabel:'Scenario',labels:['15-Year','30-Year'],datasets:[{label:'Monthly Payment',data:[Math.round(P15),Math.round(P30)],color:'#2563eb',fill:true},{label:'Total Interest',data:[Math.round(ti15),Math.round(ti30)],color:'#16a34a',fill:true}]}};}"};</script>
+  <script src="../assets/chart.umd.js"></script>
+  <script src="../assets/runtime.js"></script>
+</body>
+</html>

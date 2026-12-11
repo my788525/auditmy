@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payoff Time Calculator from Monthly Payment</title>
+  <meta name="description" content="Reverse payoff calculator: choose a target payoff term and see the monthly payment needed, the extra cost, and total interest saved." />
+  <link rel="canonical" href="https://ratefig.com/tools/payoff-time-reverse/" />
+  <link rel="stylesheet" href="../assets/tool.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Payoff Time Calculator from Monthly Payment",
+    "description": "Reverse payoff calculator: choose a target payoff term and see the monthly payment needed, the extra cost, and total interest saved.",
+    "url": "https://ratefig.com/tools/payoff-time-reverse/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="tool-header">
+    <div class="inner">
+      <div class="brand"><a href="/">RateFig</a></div>
+      <nav><a href="/tools/">All Tools</a> · <a href="/">Home</a></nav>
+    </div>
+  </header>
+
+  <main class="tool-main">
+    <article>
+      <span class="tool-type-badge badge-reverse">Reverse Calculator</span>
+      <h1>What Payment Pays Off My Loan in the Time I Want</h1>
+
+      <div class="answer-box">On a $300,000 balance at 6% with a 30-year original term, paying it off in 15 years requires about $2,532 a month — roughly $812 more than the original $1,799 payment. The extra $812 saves about $176,000 in interest versus the original schedule. The payment is found by re-amortizing the balance over your target number of months using the standard loan formula.</div>
+
+      
+
+      <section class="calculator">
+        <div id="calc-inputs"></div>
+        <div class="result-section">
+          <h3>Results</h3>
+          <div id="calc-outputs"></div>
+        </div>
+        <div class="chart-wrap" id="chart-wrap">
+          <h3 id="chart-title">Visualization</h3>
+          <canvas id="tool-chart" height="320"></canvas>
+        </div>
+      </section>
+
+      <div class="disclaimer">RateFig provides estimates for educational purposes only. Mortgage and loan figures depend on your credit, fees, points, and individual lender terms. This is not financial advice. Confirm every number with a qualified loan officer before making a decision.</div>
+
+      <h2>How It Works</h2><p>We apply the loan-payment formula with your target number of months instead of the original term: P = L × r × (1+r)^n / ((1+r)^n − 1), where n is your desired payoff months. The extra over your current payment is the gap between this new payment and the original. Total interest under the faster plan is the new payment times n minus principal, and the savings is the difference versus the original schedule. The chart shows both balances reaching zero at different times.</p><h2>What Should You Do?</h2><p>Accelerating payoff is one of the surest financial wins because it cuts interest with certainty. Before committing to a higher payment, confirm there is no prepayment penalty and that you still have an emergency fund and retirement contributions covered. If the extra payment stretches your budget, even a modest increase (or annual lump sums) shortens the term meaningfully — see the extra-payment simulator for exact numbers.</p><div class="faq"><h2>Frequently Asked Questions</h2><details><summary>Is paying off early always smart?</summary><p>Usually yes if the rate exceeds what you could safely earn elsewhere and you have no higher-interest debt. Keep an emergency fund first.</p></details><details><summary>What if I cannot afford the full extra?</summary><p>Any extra helps. Even $100 a month shortens the term and cuts interest; you do not need the full target payment.</p></details><details><summary>Should I refinance to a shorter term instead?</summary><p>A 15-year refinance bakes in the faster payoff, often at a lower rate, but it locks in the higher payment. Compare with our 15 vs 30 tool.</p></details><details><summary>Are there prepayment penalties?</summary><p>Some loans charge a fee for early payoff. Check your note; most modern conforming mortgages do not.</p></details><details><summary>Does this change my tax deduction?</summary><p>Faster payoff means less interest, so a smaller mortgage-interest deduction. Weigh that against the interest saved.</p></details><details><summary>Can I switch back if money gets tight?</summary><p>With a fixed extra principal payment you can always stop; a formal shorter-term refinance makes the higher payment mandatory.</p></details></div><h2>Related Calculators</h2><div class="related-tools"><a href="/tools/extra-payment-sim/">Extra Payment Simulator</a><a href="/tools/15-vs-30-mortgage/">15 vs 30 Year Mortgage</a><a href="/tools/loan-amount-reverse/">Loan Amount Reverse</a></div>
+
+      
+    </article>
+  </main>
+
+  <footer class="tool-footer">
+    <div class="inner">
+      <p>© 2026 RateFig. For informational purposes only — not financial, legal, or medical advice. Verify all figures with a qualified professional before acting.</p>
+      <p><a href="/tools/">More tools</a> · <a href="/">Home</a></p>
+    </div>
+  </footer>
+
+  <script>window.TOOL_SPEC = {"type":"reverse","inputs":[{"id":"balance","label":"Current Loan Balance","type":"number","default":300000,"unit":"$","step":1000},{"id":"rate","label":"Interest Rate","type":"range","default":6,"min":0,"max":15,"step":0.25,"unit":"%"},{"id":"targetYears","label":"Target Payoff Years","type":"number","default":15,"unit":"yrs"},{"id":"origTerm","label":"Original Term","type":"number","default":30,"unit":"yrs"}],"outputs":[{"id":"newPayment","label":"Required Payment","format":"currency","highlight":true},{"id":"origPayment","label":"Original Payment","format":"currency"},{"id":"extraPerMonth","label":"Extra Per Month","format":"currency"},{"id":"totalInterestNew","label":"New Total Interest","format":"currency"},{"id":"interestSaved","label":"Interest Saved","format":"currency"},{"id":"totalMonths","label":"Payoff Months","format":"number"}],"compute":"function(inputs){function pmt(L,r,n){return r===0?L/n:L*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);}var L=inputs.balance;var r=inputs.rate/1200;var nT=inputs.targetYears*12;var origN=inputs.origTerm*12;var newP=pmt(L,r,nT);var origP=pmt(L,r,origN);var extra=newP-origP;var tiNew=newP*nT-L;var tiOrig=origP*origN-L;var saved=tiOrig-tiNew;var labels=[],bNew=[],bOrig=[];for(var y=0;y<=inputs.origTerm;y++){labels.push('Y'+y);var m=y*12;var bo=r===0?L-origP*m:L*Math.pow(1+r,m)-origP*(Math.pow(1+r,m)-1)/r;var bn=r===0?L-newP*m:L*Math.pow(1+r,m)-newP*(Math.pow(1+r,m)-1)/r;if(bo<0)bo=0;if(bn<0)bn=0;bOrig.push(Math.round(bo));bNew.push(Math.round(bn));}return {out:{newPayment:Math.round(newP),origPayment:Math.round(origP),extraPerMonth:Math.round(extra),totalInterestNew:Math.round(tiNew),interestSaved:Math.round(saved),totalMonths:nT},chart:{type:'line',title:'Balance: Original Term vs Your Target Payoff',xLabel:'Year',labels:labels,datasets:[{label:'Target Payoff',data:bNew,color:'#16a34a',fill:true},{label:'Original Term',data:bOrig,color:'#b45309'}]}};}"};</script>
+  <script src="../assets/chart.umd.js"></script>
+  <script src="../assets/runtime.js"></script>
+</body>
+</html>

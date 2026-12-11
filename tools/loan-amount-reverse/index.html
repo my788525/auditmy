@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Loan Amount Calculator from Monthly Payment</title>
+  <meta name="description" content="Reverse mortgage calculator: enter the monthly payment you can afford to see the maximum loan amount, home price, and total interest, with an amortization chart." />
+  <link rel="canonical" href="https://ratefig.com/tools/loan-amount-reverse/" />
+  <link rel="stylesheet" href="../assets/tool.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Loan Amount Calculator from Monthly Payment",
+    "description": "Reverse mortgage calculator: enter the monthly payment you can afford to see the maximum loan amount, home price, and total interest, with an amortization chart.",
+    "url": "https://ratefig.com/tools/loan-amount-reverse/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="tool-header">
+    <div class="inner">
+      <div class="brand"><a href="/">RateFig</a></div>
+      <nav><a href="/tools/">All Tools</a> · <a href="/">Home</a></nav>
+    </div>
+  </header>
+
+  <main class="tool-main">
+    <article>
+      <span class="tool-type-badge badge-reverse">Reverse Calculator</span>
+      <h1>How Much Can I Borrow Based on My Monthly Payment</h1>
+
+      <div class="answer-box">If you can pay $2,000 a month at a 7% rate over 30 years, you can borrow about $299,400 before fees. The home price you can afford is that loan plus your down payment — with a 20% down payment the budget is roughly $374,300. You would pay about $420,600 in total interest over the life of the loan, so the total repaid is about $720,000. Lower rates or a longer term raise the loan you can afford; a higher payment does the same.</div>
+
+      
+
+      <section class="calculator">
+        <div id="calc-inputs"></div>
+        <div class="result-section">
+          <h3>Results</h3>
+          <div id="calc-outputs"></div>
+        </div>
+        <div class="chart-wrap" id="chart-wrap">
+          <h3 id="chart-title">Visualization</h3>
+          <canvas id="tool-chart" height="320"></canvas>
+        </div>
+      </section>
+
+      <div class="disclaimer">RateFig provides estimates for educational purposes only. Mortgage and loan figures depend on your credit, fees, points, and individual lender terms. This is not financial advice. Confirm every number with a qualified loan officer before making a decision.</div>
+
+      <h2>How It Works</h2><p>We invert the standard loan-payment formula. A fixed monthly payment P on a loan at monthly rate r for n months has a present value L = P × ((1+r)^n − 1) / (r × (1+r)^n). That L is the largest loan whose payments stay within your budget. Adding a down payment, the total home price is L / (1 − downPct). Total interest is simply all payments made minus the borrowed principal: P×n − L. The chart shows the balance declining as you pay it down and the interest you have paid piling up alongside it.</p><h2>What Should You Do?</h2><p>Lenders also judge your total housing cost against income (the front-end ratio, often capped near 28%) and your whole debt load (back-end, near 36-43%). This calculator isolates the loan math; your real approval also depends on taxes, insurance, and other debts. If the loan feels small, shopping a lower rate or a larger down payment moves the number more than stretching the term does. Avoid maxing out — keep a payment you could still cover if income dips.</p><div class="faq"><h2>Frequently Asked Questions</h2><details><summary>Does this include taxes and insurance?</summary><p>No. The payment here is principal and interest only. Your actual mortgage bill also includes property taxes, homeowners insurance, and possibly PMI, which can add hundreds per month.</p></details><details><summary>Why does a 30-year term let me borrow more?</summary><p>Spreading repayment over more months lowers each payment, so the same monthly budget supports a larger loan. The trade-off is far more total interest paid.</p></details><details><summary>Should I use the maximum loan amount?</summary><p>Not usually. Borrowing to the limit leaves no cushion for rate changes, repairs, or income swings. Many buyers keep payments below the maximum they qualify for.</p></details><details><summary>How much down payment should I plan for?</summary><p>A 20% down payment avoids private mortgage insurance and lowers the loan needed, but smaller down payments are common. Weigh the higher payment against keeping cash reserves.</p></details><details><summary>Is the rate input the APR?</summary><p>No, it is the note rate. APR folds in fees and gives a higher effective cost; compare both when shopping lenders.</p></details><details><summary>Can I use this for auto or personal loans?</summary><p>Yes. The math is the same for any fixed-rate amortizing loan; just enter the appropriate rate and term.</p></details></div><h2>Related Calculators</h2><div class="related-tools"><a href="/tools/interest-rate-reverse/">Interest Rate Reverse Calculator</a><a href="/tools/15-vs-30-mortgage/">15 vs 30 Year Mortgage</a><a href="/tools/extra-payment-sim/">Extra Payment Simulator</a></div>
+
+      
+    </article>
+  </main>
+
+  <footer class="tool-footer">
+    <div class="inner">
+      <p>© 2026 RateFig. For informational purposes only — not financial, legal, or medical advice. Verify all figures with a qualified professional before acting.</p>
+      <p><a href="/tools/">More tools</a> · <a href="/">Home</a></p>
+    </div>
+  </footer>
+
+  <script>window.TOOL_SPEC = {"type":"reverse","inputs":[{"id":"payment","label":"Target Monthly Payment","type":"number","default":2000,"unit":"$","step":50},{"id":"rate","label":"Interest Rate","type":"range","default":7,"min":0,"max":15,"step":0.25,"unit":"%"},{"id":"term","label":"Loan Term","type":"number","default":30,"unit":"yrs"},{"id":"downPct","label":"Down Payment","type":"number","default":0,"unit":"%","optional":true,"step":1}],"outputs":[{"id":"loanAmount","label":"Max Loan Amount","format":"currency","highlight":true},{"id":"homePrice","label":"Total Home Price","format":"currency"},{"id":"downAmount","label":"Down Payment","format":"currency"},{"id":"totalInterest","label":"Total Interest","format":"currency"},{"id":"totalPayment","label":"Total Repaid","format":"currency"},{"id":"monthlyPayment","label":"Monthly Payment","format":"currency"}],"compute":"function(inputs){var P=inputs.payment;var r=inputs.rate/100/12;var n=inputs.term*12;var L=r===0?P*n:P*((Math.pow(1+r,n)-1)/(r*Math.pow(1+r,n)));if(L<0)L=0;var totalPay=P*n;var totalInt=totalPay-L;var dp=inputs.downPct||0;var homePrice=dp>0?L/(1-dp/100):L;var downAmt=homePrice-L;var labels=[],bal=[],cint=[];for(var y=0;y<=inputs.term;y++){labels.push('Y'+y);var m=y*12;var b=r===0?L-P*m:L*Math.pow(1+r,m)-P*(Math.pow(1+r,m)-1)/r;if(b<0)b=0;bal.push(Math.round(b));cint.push(Math.round(P*m-(L-b)));}return {out:{loanAmount:Math.round(L),homePrice:Math.round(homePrice),downAmount:Math.round(downAmt),totalInterest:Math.round(totalInt),totalPayment:Math.round(totalPay),monthlyPayment:Math.round(P)},chart:{type:'line',title:'Amortization of the Loan You Can Afford',xLabel:'Year',labels:labels,datasets:[{label:'Remaining Balance',data:bal,color:'#2563eb',fill:true},{label:'Cumulative Interest',data:cint,color:'#b45309'}]}};}"};</script>
+  <script src="../assets/chart.umd.js"></script>
+  <script src="../assets/runtime.js"></script>
+</body>
+</html>

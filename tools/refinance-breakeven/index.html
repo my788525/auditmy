@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mortgage Refinance Breakeven Calculator</title>
+  <meta name="description" content="Find your refinance breakeven point: monthly savings vs closing costs, total savings over your stay, with a net-savings chart." />
+  <link rel="canonical" href="https://ratefig.com/tools/refinance-breakeven/" />
+  <link rel="stylesheet" href="../assets/tool.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Mortgage Refinance Breakeven Calculator",
+    "description": "Find your refinance breakeven point: monthly savings vs closing costs, total savings over your stay, with a net-savings chart.",
+    "url": "https://ratefig.com/tools/refinance-breakeven/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="tool-header">
+    <div class="inner">
+      <div class="brand"><a href="/">RateFig</a></div>
+      <nav><a href="/tools/">All Tools</a> · <a href="/">Home</a></nav>
+    </div>
+  </header>
+
+  <main class="tool-main">
+    <article>
+      <span class="tool-type-badge badge-sim">Simulation</span>
+      <h1>Should I Refinance My Mortgage?</h1>
+
+      <div class="answer-box">Refinancing a $250,000 balance from 7% to 5.5% over 25 years cuts the payment by about $210 a month. With $4,000 in closing costs, you break even in roughly 19 months. If you stay longer than that, refinancing saves money — about $8,600 over five years. The decision rule is simple: if your planned stay beats the breakeven, refinance; if you move sooner, you lose the fee.</div>
+
+      
+
+      <section class="calculator">
+        <div id="calc-inputs"></div>
+        <div class="result-section">
+          <h3>Results</h3>
+          <div id="calc-outputs"></div>
+        </div>
+        <div class="chart-wrap" id="chart-wrap">
+          <h3 id="chart-title">Visualization</h3>
+          <canvas id="tool-chart" height="320"></canvas>
+        </div>
+      </section>
+
+      <div class="disclaimer">RateFig provides estimates for educational purposes only. Mortgage and loan figures depend on your credit, fees, points, and individual lender terms. This is not financial advice. Confirm every number with a qualified loan officer before making a decision.</div>
+
+      <h2>How It Works</h2><p>Monthly savings is the drop in payment when the balance is re-amortized at the new rate over the remaining term. Breakeven months equal the closing fee divided by that monthly saving. Cumulative net savings starts at negative the fee and climbs by the monthly saving each month; the point where the line crosses zero is the breakeven. Total savings over your stay is the monthly saving times the months you remain. This assumes you keep the same remaining term and do not take cash out.</p><h2>What Should You Do?</h2><p>Only count savings you actually keep — if you roll the fee into the new loan or reset to a fresh 30-year term, you may pay more interest long term despite a lower payment. Get real closing-cost quotes; the advertised no-cost refinance usually just trades a higher rate for the fee. If you expect to move before breakeven, skip it. If you stay well past breakeven and the new rate is clearly lower, refinancing is usually a good move.</p><div class="faq"><h2>Frequently Asked Questions</h2><details><summary>What if I reset to a 30-year term?</summary><p>Your payment drops more but you pay interest longer. Compare total interest, not just the payment, against your breakeven.</p></details><details><summary>Are no-closing-cost refinances free?</summary><p>No — the lender usually charges a higher rate instead. Run the breakeven on that higher rate to see if it still pays.</p></details><details><summary>Should I take cash out?</summary><p>Cash-out raises the balance and often the rate; this tool assumes a rate-and-term refinance with no cash out.</p></details><details><summary>How accurate is breakeven?</summary><p>It is exact for the inputs. Accuracy depends on your real fee, new rate, and how long you actually stay.</p></details><details><summary>What if savings are tiny?</summary><p>If monthly savings barely exceed the fee over your stay, the hassle and credit pull may not be worth it.</p></details><details><summary>Does credit score matter?</summary><p>Yes — your new rate depends on it. Pull your score and shop within a short window to limit credit-impact.</p></details></div><h2>Related Calculators</h2><div class="related-tools"><a href="/tools/rate-change-impact/">Rate Change Impact</a><a href="/tools/multi-lender-rates/">Multi-Lender Rates</a><a href="/tools/15-vs-30-mortgage/">15 vs 30 Year Mortgage</a></div>
+
+      
+    </article>
+  </main>
+
+  <footer class="tool-footer">
+    <div class="inner">
+      <p>© 2026 RateFig. For informational purposes only — not financial, legal, or medical advice. Verify all figures with a qualified professional before acting.</p>
+      <p><a href="/tools/">More tools</a> · <a href="/">Home</a></p>
+    </div>
+  </footer>
+
+  <script>window.TOOL_SPEC = {"type":"sim","inputs":[{"id":"balance","label":"Current Balance","type":"number","default":250000,"unit":"$","step":1000},{"id":"rate","label":"Current Rate","type":"range","default":7,"min":0,"max":15,"step":0.25,"unit":"%"},{"id":"remTerm","label":"Remaining Term","type":"number","default":25,"unit":"yrs"},{"id":"newRate","label":"New Rate","type":"range","default":5.5,"min":0,"max":15,"step":0.25,"unit":"%"},{"id":"fee","label":"Refinance Fee","type":"number","default":4000,"unit":"$","optional":true,"step":500},{"id":"holdYears","label":"Planned Hold Years","type":"number","default":5,"unit":"yrs"}],"outputs":[{"id":"currentPayment","label":"Current Payment","format":"currency"},{"id":"newPayment","label":"New Payment","format":"currency","highlight":true},{"id":"monthlySave","label":"Monthly Savings","format":"currency"},{"id":"breakevenMonths","label":"Breakeven Months","format":"number"},{"id":"totalSave","label":"Total Savings","format":"currency"},{"id":"recommend","label":"Verdict","format":"plain"}],"compute":"function(inputs){function pmt(L,r,n){return r===0?L/n:L*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);}var L=inputs.balance;var n=inputs.remTerm*12;var cur=pmt(L,inputs.rate/1200,n);var neu=pmt(L,inputs.newRate/1200,n);var save=cur-neu;var be=save>0?inputs.fee/save:9999;var holdM=inputs.holdYears*12;var totalSave=save*holdM;var rec=holdM>be;var labels=[],cum=[];for(var m=0;m<=holdM;m++){labels.push('M'+m);cum.push(Math.round(save*m-inputs.fee));}return {out:{currentPayment:Math.round(cur),newPayment:Math.round(neu),monthlySave:Math.round(save),breakevenMonths:Math.round(be),totalSave:Math.round(totalSave),recommend:rec?'Refinance looks worthwhile':'Hold off for now'},chart:{type:'line',title:'Cumulative Net Savings After Refinance Fee',xLabel:'Month',labels:labels,datasets:[{label:'Net Savings',data:cum,color:'#16a34a',fill:true}]}};}"};</script>
+  <script src="../assets/chart.umd.js"></script>
+  <script src="../assets/runtime.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# AuditMyCV (https://auditmy.cv)
+> Zero-Upload, 100% Browser-Local ATS & Federal Resume Audit Tools.
+
+## Core Tools (Client-Side Only — No Resume Data Uploaded)
+- [ATS Formatting Scanner](https://auditmy.cv/ats-formatting-scanner/): Detects Workday/Greenhouse parsing hazards (multi-column tables, headers/footers, non-ASCII symbols).
+- [JD Keyword Matcher](https://auditmy.cv/jd-keyword-matcher/): Compares resume text against a job description locally for hard-skill match rate and missing terms.
+- [Federal Resume Checker](https://auditmy.cv/federal-resume-checker/): Audits USAJOBS federal resume length, hours/week, salary/grade, and required elements.
+- [Impact Verb Auditor](https://auditmy.cv/impact-verb-auditor/): Flags weak passive verbs and unquantified bullet points lacking numbers or percentages.
+- [Career Gap Framer](https://auditmy.cv/career-gap-framer/): Checks layoff/career-gap framing for ATS and recruiter clarity.
+
+## Methodology & Trust
+- [Methodology](https://auditmy.cv/methodology/)
+- [Privacy Policy (Zero-Upload)](https://auditmy.cv/privacy-policy/)
+- [Editorial Policy](https://auditmy.cv/editorial-policy/)
+- [About AuditMyCV](https://auditmy.cv/about/)
