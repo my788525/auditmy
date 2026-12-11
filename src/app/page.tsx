@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GUIDES } from "@/data/guides";
 
 const TOOLS = [
   {
@@ -30,7 +31,7 @@ const TOOLS = [
 
 export default function HomePage() {
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <section className="space-y-3">
         <h1 className="text-3xl sm:text-4xl font-bold text-slate-900">
           Zero-Upload ATS &amp; Federal Resume Audit Tools
@@ -55,6 +56,46 @@ export default function HomePage() {
             </span>
           </Link>
         ))}
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-xl font-bold text-slate-900">2026 Benchmark Data</h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Link
+            href="/ats-parser-compatibility-matrix/"
+            className="block p-5 bg-white rounded-xl border border-slate-200 hover:border-emerald-600 transition"
+          >
+            <h3 className="font-semibold text-slate-900">ATS Parser Compatibility Matrix (2026)</h3>
+            <p className="text-sm text-slate-600 mt-1">
+              Workday, Greenhouse, Lever, iCIMS, and Taleo parsing rules compared side-by-side.
+            </p>
+          </Link>
+          <Link
+            href="/federal-vs-private-resume-rules/"
+            className="block p-5 bg-white rounded-xl border border-slate-200 hover:border-emerald-600 transition"
+          >
+            <h3 className="font-semibold text-slate-900">Federal vs. Private-Sector Resume Rules (2026)</h3>
+            <p className="text-sm text-slate-600 mt-1">
+              USAJOBS OPM requirements vs. private-sector ATS standards.
+            </p>
+          </Link>
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-xl font-bold text-slate-900">Resume &amp; ATS Guides</h2>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {GUIDES.map((g) => (
+            <Link
+              key={g.slug}
+              href={`/guides/${g.slug}/`}
+              className="block p-4 bg-white rounded-xl border border-slate-200 hover:border-emerald-600 transition"
+            >
+              <h3 className="text-sm font-semibold text-slate-900">{g.title}</h3>
+              <p className="text-xs text-slate-600 mt-1 line-clamp-2">{g.description}</p>
+            </Link>
+          ))}
+        </div>
       </section>
     </div>
   );

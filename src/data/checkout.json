@@ -1,0 +1,14 @@
+{
+  "products": [
+    {
+      "id": "ats-docx-template-pack",
+      "name": "ATS-Safe DOCX Template Pack",
+      "checkoutUrl": ""
+    },
+    {
+      "id": "career-gap-scripts",
+      "name": "Career Gap & Layoff Framing Scripts",
+      "checkoutUrl": ""
+    }
+  ]
+}

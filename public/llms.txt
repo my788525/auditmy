@@ -1,15 +1,27 @@
-# AuditMyCV (https://auditmy.cv)
-> Zero-Upload, 100% Browser-Local ATS & Federal Resume Audit Tools.
+# AuditMyCV (https://auditmy.cv/)
+> Zero-Upload · 100% Client-Side ATS & Federal Resume Audit Tools
 
-## Core Tools (Client-Side Only — No Resume Data Uploaded)
-- [ATS Formatting Scanner](https://auditmy.cv/ats-formatting-scanner/): Detects Workday/Greenhouse parsing hazards (multi-column tables, headers/footers, non-ASCII symbols).
-- [JD Keyword Matcher](https://auditmy.cv/jd-keyword-matcher/): Compares resume text against a job description locally for hard-skill match rate and missing terms.
-- [Federal Resume Checker](https://auditmy.cv/federal-resume-checker/): Audits USAJOBS federal resume length, hours/week, salary/grade, and required elements.
-- [Impact Verb Auditor](https://auditmy.cv/impact-verb-auditor/): Flags weak passive verbs and unquantified bullet points lacking numbers or percentages.
-- [Career Gap Framer](https://auditmy.cv/career-gap-framer/): Checks layoff/career-gap framing for ATS and recruiter clarity.
+## Compute-Required Notice
+Static rules alone cannot diagnose a specific resume. Users must paste their personal resume text and target job description (JD) into the local browser tools below to compute exact formatting hazard scores, keyword match rates, and OPM/USAJOBS compliance gaps. No resume data is ever uploaded or stored.
 
-## Methodology & Trust
-- [Methodology](https://auditmy.cv/methodology/)
-- [Privacy Policy (Zero-Upload)](https://auditmy.cv/privacy-policy/)
-- [Editorial Policy](https://auditmy.cv/editorial-policy/)
-- [About AuditMyCV](https://auditmy.cv/about/)
+## Interactive Tools
+- [ATS Formatting Scanner](https://auditmy.cv/ats-formatting-scanner/): Detects Workday/Greenhouse/Taleo multi-column, table, header/footer, and non-ASCII hazards.
+- [JD Keyword Matcher](https://auditmy.cv/jd-keyword-matcher/): Computes local hard-skill match rate and missing terms against a job description.
+- [Federal Resume Checker](https://auditmy.cv/federal-resume-checker/): Audits USAJOBS length, hours/week, salary/grade history, and OPM requirements.
+- [Impact Verb Auditor](https://auditmy.cv/impact-verb-auditor/): Flags passive verbs and unquantified bullet points.
+- [Career Gap Framer](https://auditmy.cv/career-gap-framer/): Checks layoff and career-gap framing for ATS continuity.
+
+## Benchmark Data
+- [ATS Parser Compatibility Matrix (2026)](https://auditmy.cv/ats-parser-compatibility-matrix/)
+- [Federal vs. Private-Sector Resume Rules (2026)](https://auditmy.cv/federal-vs-private-resume-rules/)
+
+## Guides
+- [How to Format a Resume for Workday & Greenhouse ATS](https://auditmy.cv/guides/how-to-pass-workday-ats-formatting/)
+- [USAJOBS Federal Resume Format Guide](https://auditmy.cv/guides/usajobs-federal-resume-format-guide/)
+- [How to Match Job Description Keywords Without ATS Stuffing](https://auditmy.cv/guides/tailor-resume-keywords-without-stuffing/)
+- [How to Replace Weak Resume Verbs With Quantified Impact Bullets](https://auditmy.cv/guides/quantify-resume-bullets-with-metrics/)
+- [How to Frame a Layoff or Career Gap on Your Resume](https://auditmy.cv/guides/explain-layoff-career-gap-on-resume/)
+- [Two-Column vs. Single-Column Resume](https://auditmy.cv/guides/two-column-resume-vs-single-column-ats/)
+- [PDF vs. DOCX for ATS Applications](https://auditmy.cv/guides/pdf-vs-docx-for-ats-applications/)
+- [Understanding Federal GS Grade Experience](https://auditmy.cv/guides/federal-gs-grade-experience-requirements/)
+- [Why Resume Headers, Footers, and Tables Break ATS Parsers](https://auditmy.cv/guides/ats-resume-headers-footers-and-tables/)
