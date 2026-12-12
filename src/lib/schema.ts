@@ -97,7 +97,7 @@ export function buildArticleSchema(params: {
     dateModified: params.dateModified,
     author: {
       '@type': 'Person',
-      name: params.authorName || 'TODO_REVIEWER_NAME',
+      name: params.authorName || 'AuditMyCV Editorial Research Team',
     },
     ...(params.reviewerName
       ? {

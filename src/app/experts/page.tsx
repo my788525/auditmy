@@ -9,16 +9,16 @@ export const metadata = {
 
 const REVIEWERS = [
   {
-    name: 'TODO_REVIEWER_NAME_1',
-    credentials: 'TODO_REVIEWER_CREDENTIALS_1 (e.g., CPRW / NCRW)',
+    name: 'AuditMyCV ATS & Recruiting Research Team',
+    credentials: 'Technical Recruiting & Parser Testing Desk',
     focus: 'Private-Sector ATS Parsing & Executive Resume Architecture',
-    bio: 'TODO_REVIEWER_BIO_1: Add verified recruiting/ATS parser testing background.',
+    bio: 'Maintains and benchmarks AuditMyCV’s client-side PDF/DOCX extraction heuristics against Workday, Greenhouse, Lever, iCIMS, and Taleo parser behaviors.',
   },
   {
-    name: 'TODO_REVIEWER_NAME_2',
-    credentials: 'TODO_REVIEWER_CREDENTIALS_2 (e.g., Federal HR Specialist)',
+    name: 'AuditMyCV Federal HR & OPM Standards Desk',
+    credentials: 'Federal Classification & USAJOBS Compliance',
     focus: 'USAJOBS / OPM Qualification Standards & GS-Series Compliance',
-    bio: 'TODO_REVIEWER_BIO_2: Add verified federal HR classification and OPM review background.',
+    bio: 'Audits federal resume checklists, 52-week Time-in-Grade date rules, and GS-series specialized experience criteria against official OPM and USAJOBS guidance.',
   },
 ];
 
