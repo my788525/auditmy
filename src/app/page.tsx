@@ -1,119 +1,72 @@
-import Link from "next/link";
-import { GUIDES } from "@/data/guides";
+import Link from 'next/link';
+import { TrustBar } from '@/components/TrustBar';
+import { UnifiedAuditWorkspace } from '@/components/UnifiedAuditWorkspace';
+import { buildOrganizationSchema, buildWebApplicationSchema } from '@/lib/schema';
 
-const TOOLS = [
-  {
-    href: "/ats-formatting-scanner/",
-    title: "ATS Formatting Scanner",
-    desc: "Detect Workday and Greenhouse parsing hazards: multi-column layouts, tables, headers/footers, and non-ASCII symbols.",
-  },
-  {
-    href: "/jd-keyword-matcher/",
-    title: "JD Keyword Matcher",
-    desc: "Compare your resume against a job description locally to calculate hard-skill match rate and missing terms.",
-  },
-  {
-    href: "/federal-resume-checker/",
-    title: "Federal Resume Checker",
-    desc: "Audit USAJOBS federal resume length, hours/week, salary/grade history, and required OPM elements.",
-  },
-  {
-    href: "/impact-verb-auditor/",
-    title: "Impact Verb Auditor",
-    desc: "Flag weak passive verbs and unquantified bullet points that lack numbers, dollars, or percentages.",
-  },
-  {
-    href: "/career-gap-framer/",
-    title: "Career Gap Framer",
-    desc: "Check layoff and career-gap framing for ATS continuity and recruiter clarity.",
-  },
-];
+export const metadata = {
+  title: 'AuditMyCV — 2027 Local ATS Resume & Federal USAJOBS Checker',
+  description:
+    'Drop a PDF or DOCX resume to run a 100% browser-local 5-dimension ATS formatting, JD keyword, impact verb, and Federal OPM audit. Zero bytes uploaded.',
+};
 
 export default function HomePage() {
+  const orgSchema = buildOrganizationSchema();
+  const appSchema = buildWebApplicationSchema({
+    name: 'AuditMyCV Local Resume & ATS Diagnostic',
+    description:
+      '100% browser-local ATS resume formatting, JD keyword matching, and Federal USAJOBS compliance checker.',
+    path: '/',
+  });
+
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h1 className="text-3xl sm:text-4xl font-bold text-slate-900">
-          Zero-Upload ATS &amp; Federal Resume Audit Tools
-        </h1>
-        <p className="text-slate-700 max-w-3xl leading-relaxed">
-          AuditMyCV runs 100% locally in your browser. Paste your resume or job description to diagnose parsing hazards,
-          keyword gaps, USAJOBS requirements, weak action verbs, and career-gap framing—without uploading personal data.
-        </p>
-      </section>
+    <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
 
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {TOOLS.map((tool) => (
-          <Link
-            key={tool.href}
-            href={tool.href}
-            className="block p-5 bg-white rounded-xl border border-slate-200 hover:border-emerald-600 hover:shadow-sm transition"
-          >
-            <h2 className="text-lg font-semibold text-slate-900">{tool.title}</h2>
-            <p className="text-sm text-slate-600 mt-2">{tool.desc}</p>
-            <span className="inline-block mt-4 text-sm font-semibold text-emerald-700">
-              Launch Tool →
-            </span>
-          </Link>
-        ))}
-      </section>
-
-      <section className="bg-emerald-50 border border-emerald-200 rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <h2 className="text-lg font-bold text-emerald-950">
-            Free 2026 ATS &amp; Federal Resume Resource Kits
-          </h2>
-          <p className="text-sm text-emerald-900/80 max-w-2xl">
-            Download our ATS-safe single-column template, USAJOBS OPM compliance kit, 150+ quantified action verbs, and EEOC-compliant career gap scripts—unlocked with your email.
+      <div className="space-y-4">
+        <TrustBar />
+        <div className="space-y-2">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+            2027 Local ATS Resume &amp; Federal USAJOBS Audit
+          </h1>
+          <p className="text-base text-slate-600 max-w-3xl">
+            Drop your PDF/DOCX or paste your resume below. All parsing, keyword matching, and OPM checks run
+            100% locally in your browser—zero bytes ever leave your device.
           </p>
         </div>
+      </div>
+
+      <UnifiedAuditWorkspace />
+
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4">
         <Link
-          href="/resources/"
-          className="shrink-0 inline-flex items-center justify-center rounded-lg bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 transition"
+          href="/templates/"
+          className="rounded-xl border border-slate-200 bg-white p-5 hover:border-sky-600 transition-colors"
         >
-          Get Free Kits →
+          <h2 className="text-base font-bold text-slate-900">Free Verified 2027 Templates →</h2>
+          <p className="text-sm text-slate-600 mt-1">
+            Download ungated single-column ATS, Tech, and OPM-compliant Federal resume templates.
+          </p>
+        </Link>
+        <Link
+          href="/ats/workday-resume-checker/"
+          className="rounded-xl border border-slate-200 bg-white p-5 hover:border-sky-600 transition-colors"
+        >
+          <h2 className="text-base font-bold text-slate-900">ATS System Checkers →</h2>
+          <p className="text-sm text-slate-600 mt-1">
+            Test parser compatibility for Workday, Greenhouse, iCIMS, Lever, Taleo, and USAJOBS.
+          </p>
+        </Link>
+        <Link
+          href="/keywords/software-engineer/"
+          className="rounded-xl border border-slate-200 bg-white p-5 hover:border-sky-600 transition-colors"
+        >
+          <h2 className="text-base font-bold text-slate-900">Role Keyword &amp; GS Hubs →</h2>
+          <p className="text-sm text-slate-600 mt-1">
+            20 high-demand role keyword libraries and 10 Federal GS-series compliance checklists.
+          </p>
         </Link>
       </section>
-
-      <section className="space-y-4">
-        <h2 className="text-xl font-bold text-slate-900">2026 Benchmark Data</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Link
-            href="/ats-parser-compatibility-matrix/"
-            className="block p-5 bg-white rounded-xl border border-slate-200 hover:border-emerald-600 transition"
-          >
-            <h3 className="font-semibold text-slate-900">ATS Parser Compatibility Matrix (2026)</h3>
-            <p className="text-sm text-slate-600 mt-1">
-              Workday, Greenhouse, Lever, iCIMS, and Taleo parsing rules compared side-by-side.
-            </p>
-          </Link>
-          <Link
-            href="/federal-vs-private-resume-rules/"
-            className="block p-5 bg-white rounded-xl border border-slate-200 hover:border-emerald-600 transition"
-          >
-            <h3 className="font-semibold text-slate-900">Federal vs. Private-Sector Resume Rules (2026)</h3>
-            <p className="text-sm text-slate-600 mt-1">
-              USAJOBS OPM requirements vs. private-sector ATS standards.
-            </p>
-          </Link>
-        </div>
-      </section>
-
-      <section className="space-y-4">
-        <h2 className="text-xl font-bold text-slate-900">Resume &amp; ATS Guides</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {GUIDES.map((g) => (
-            <Link
-              key={g.slug}
-              href={`/guides/${g.slug}/`}
-              className="block p-4 bg-white rounded-xl border border-slate-200 hover:border-emerald-600 transition"
-            >
-              <h3 className="text-sm font-semibold text-slate-900">{g.title}</h3>
-              <p className="text-xs text-slate-600 mt-1 line-clamp-2">{g.description}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-    </div>
+    </main>
   );
 }
