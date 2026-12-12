@@ -51,8 +51,8 @@ export default function FederalVsPrivateResumeRulesPage() {
     path: "/federal-vs-private-resume-rules/",
   });
   const breadcrumbSchema = buildBreadcrumbSchema([
-    { name: "Home", url: "https://auditmy.cv/" },
-    { name: "2027 Federal vs. Private-Sector Resume Rules", url: "https://auditmy.cv/federal-vs-private-resume-rules/" },
+    { name: "Home", path: "/" },
+    { name: "2027 Federal vs. Private-Sector Resume Rules", path: "/federal-vs-private-resume-rules/" },
   ]);
 
   return (

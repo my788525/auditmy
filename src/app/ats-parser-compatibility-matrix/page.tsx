@@ -84,8 +84,8 @@ export default function AtsParserCompatibilityMatrixPage() {
     path: "/ats-parser-compatibility-matrix/",
   });
   const breadcrumbSchema = buildBreadcrumbSchema([
-    { name: "Home", url: "https://auditmy.cv/" },
-    { name: "2027 ATS Parser Compatibility Matrix", url: "https://auditmy.cv/ats-parser-compatibility-matrix/" },
+    { name: "Home", path: "/" },
+    { name: "2027 ATS Parser Compatibility Matrix", path: "/ats-parser-compatibility-matrix/" },
   ]);
 
   return (
