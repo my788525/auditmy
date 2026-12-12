@@ -52,6 +52,11 @@ export default async function RoleKeywordsPage({ params }: { params: Promise<{ r
           </Link>
           .
         </p>
+        <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-4 text-sm text-slate-800 leading-relaxed max-w-3xl">
+          <strong className="font-semibold text-emerald-950">Direct Answer:</strong>{' '}
+          For 2027 {data.title} roles, prioritize exact-match hard skills such as{' '}
+          {data.mustHave.slice(0, 4).join(', ')} in your experience bullets and skills section, paired with quantified outcomes rather than keyword stuffing.
+        </div>
       </div>
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">

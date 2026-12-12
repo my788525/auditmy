@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TrustBar } from "@/components/TrustBar";
+import { buildBreadcrumbSchema, buildDatasetSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Federal vs. Private Resume Rules (2026)",
+  title: "2027 Federal vs. Private-Sector Resume Rules",
   description:
-    "2026 side-by-side comparison of USAJOBS federal resume requirements vs. private-sector ATS resume rules: page length, hours/week, salary/grade, and dates.",
+    "2027 side-by-side comparison of USAJOBS federal resume requirements vs. private-sector ATS resume rules: page length, hours/week, salary/grade, and dates.",
   alternates: { canonical: "https://auditmy.cv/federal-vs-private-resume-rules/" },
 };
 
@@ -42,15 +44,37 @@ const COMPARISON_ROWS = [
 ];
 
 export default function FederalVsPrivateResumeRulesPage() {
+  const datasetSchema = buildDatasetSchema({
+    name: "2027 Federal vs. Private-Sector Resume Rules",
+    description:
+      "Side-by-side comparison of OPM/USAJOBS federal resume requirements versus private-sector ATS resume standards.",
+    url: "https://auditmy.cv/federal-vs-private-resume-rules/",
+    dateModified: "2026-12-12",
+    keywords: ["USAJOBS", "OPM", "federal resume", "private sector resume", "ATS"],
+  });
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", url: "https://auditmy.cv/" },
+    { name: "2027 Federal vs. Private-Sector Resume Rules", url: "https://auditmy.cv/federal-vs-private-resume-rules/" },
+  ]);
+
   return (
     <article className="space-y-6">
-      <header className="space-y-2">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([datasetSchema, breadcrumbSchema]) }}
+      />
+      <TrustBar />
+      <header className="space-y-3">
         <p className="text-xs font-medium text-emerald-700 uppercase tracking-wide">
-          Benchmark Data · Verified 2026-12-11 · By AuditMyCV Editorial Team
+          2027 Benchmark Data · Updated 2026-12-12
         </p>
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
-          Federal vs. Private-Sector Resume Rules (2026)
+          2027 Federal vs. Private-Sector Resume Rules
         </h1>
+        <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-4 text-sm text-slate-800 leading-relaxed">
+          <strong className="font-semibold text-emerald-950">Direct Answer:</strong>{" "}
+          Private-sector ATS resumes should be 1–2 pages with no salary or supervisor details, whereas 2027 USAJOBS federal resumes require 3–5 detailed pages, explicit <code className="font-mono text-xs">hours/week</code>, exact <code className="font-mono text-xs">MM/DD/YYYY</code> or <code className="font-mono text-xs">MM/YYYY</code> dates for 52-week Time-in-Grade verification, and GS grade/salary history.
+        </div>
         <p className="text-slate-700 leading-relaxed">
           Applying to a federal role on USAJOBS with a 1-page private-sector resume is a common cause of automatic
           disqualification. Use our{" "}

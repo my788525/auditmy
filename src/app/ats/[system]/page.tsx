@@ -47,6 +47,10 @@ export default async function AtsSystemPage({ params }: { params: Promise<{ syst
         <TrustBar />
         <h1 className="text-3xl font-extrabold text-slate-900">{data.name} Resume Checker (2027)</h1>
         <p className="text-base text-slate-600 max-w-3xl">{data.description}</p>
+        <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-4 text-sm text-slate-800 leading-relaxed max-w-3xl">
+          <strong className="font-semibold text-emerald-950">Direct Answer:</strong>{" "}
+          To pass {data.name} in 2027, submit a single-column <code className="font-mono text-xs">.docx</code> or text-based <code className="font-mono text-xs">.pdf</code> without tables, text boxes, or header/footer contact blocks. {data.quirks[0]}
+        </div>
       </div>
 
       <UnifiedAuditWorkspace atsPreset={data.id} defaultFederalMode={data.id === 'usajobs'} />

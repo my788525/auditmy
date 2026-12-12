@@ -39,6 +39,10 @@ export default async function FederalSeriesPage({ params }: { params: Promise<{ 
           {data.seriesCode} {data.title} — Federal Resume Checker (2027)
         </h1>
         <p className="text-base text-slate-600 max-w-3xl">{data.opmSummary}</p>
+        <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-4 text-sm text-slate-800 leading-relaxed max-w-3xl">
+          <strong className="font-semibold text-emerald-950">Direct Answer:</strong>{' '}
+          To qualify for {data.seriesCode} ({data.title}) on USAJOBS in 2027, your federal resume must include <code className="font-mono text-xs">hours/week</code>, exact <code className="font-mono text-xs">MM/DD/YYYY</code> or <code className="font-mono text-xs">MM/YYYY</code> dates, GS grade/series history, and 52 weeks of Specialized Experience matching OPM qualification standards.
+        </div>
       </div>
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
