@@ -48,9 +48,7 @@ export default function FederalVsPrivateResumeRulesPage() {
     name: "2027 Federal vs. Private-Sector Resume Rules",
     description:
       "Side-by-side comparison of OPM/USAJOBS federal resume requirements versus private-sector ATS resume standards.",
-    url: "https://auditmy.cv/federal-vs-private-resume-rules/",
-    dateModified: "2026-12-12",
-    keywords: ["USAJOBS", "OPM", "federal resume", "private sector resume", "ATS"],
+    path: "/federal-vs-private-resume-rules/",
   });
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", url: "https://auditmy.cv/" },

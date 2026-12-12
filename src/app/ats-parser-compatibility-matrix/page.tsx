@@ -81,9 +81,7 @@ export default function AtsParserCompatibilityMatrixPage() {
     name: "2027 ATS Parser Compatibility Benchmark Matrix",
     description:
       "Empirical compatibility matrix comparing Workday, Greenhouse, Lever, iCIMS, Taleo, and USAJOBS resume parsers across layout, file format, and date structures.",
-    url: "https://auditmy.cv/ats-parser-compatibility-matrix/",
-    dateModified: "2026-12-12",
-    keywords: ["ATS parser", "Workday", "Greenhouse", "Lever", "iCIMS", "Taleo", "USAJOBS"],
+    path: "/ats-parser-compatibility-matrix/",
   });
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", url: "https://auditmy.cv/" },
