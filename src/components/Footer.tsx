@@ -35,7 +35,7 @@ export function Footer() {
               <li><a href="/editorial-policy/" className="text-gray-400 hover:text-white transition-colors">Editorial Policy</a></li>
               <li><a href="/about/" className="text-gray-400 hover:text-white transition-colors">About RateFig</a></li>
               <li><a href="/privacy-policy/" className="text-gray-400 hover:text-white transition-colors">Privacy Policy</a></li>
-              <li><a href="/terms-of-service/" className="text-gray-400 hover:text-white transition-colors">Terms of Service</a></li>
+              <li><a href="/terms/" className="text-gray-400 hover:text-white transition-colors">Terms of Service</a></li>
               <li><a href="/disclaimer/" className="text-gray-400 hover:text-white transition-colors">Financial Disclaimer</a></li>
               <li><a href="/contact/" className="text-gray-400 hover:text-white transition-colors">Contact</a></li>
             </ul>

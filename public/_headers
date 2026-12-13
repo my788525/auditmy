@@ -6,8 +6,14 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Link: </.well-known/mcp.json>; rel="service-desc"; type="application/json", </llms.txt>; rel="alternate"; type="text/markdown"; title="LLM RAG Stream"
 
-/
-  Link: <https://ratefig.com/>; rel="canonical"
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+
+/ads.txt
+  Content-Type: text/plain; charset=utf-8
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
 
 /.well-known/mcp.json
   Content-Type: application/json; charset=utf-8

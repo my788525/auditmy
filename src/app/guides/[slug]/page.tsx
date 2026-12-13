@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GUIDES } from "@/data/guides";
+import { buildFaqSchema } from "@/lib/schema";
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
@@ -37,16 +38,20 @@ export default async function GuidePage({
     headline: guide.title,
     description: guide.description,
     dateModified: guide.updatedAt,
-    author: { "@type": "Organization", name: "AuditMyCV Editorial Team" },
+    author: { "@type": "Person", name: "AuditMyCV Maintainer" },
     publisher: { "@type": "Organization", name: "AuditMyCV", sameAs: [] },
   };
+  const faqLd = guide.faqs?.length ? buildFaqSchema(guide.faqs) : null;
 
   return (
-    <article className="space-y-6">
+    <article className="space-y-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {faqLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      )}
       <header className="space-y-2">
         <p className="text-xs font-medium text-emerald-700 uppercase tracking-wide">
-          Guide · Updated {guide.updatedAt} · By AuditMyCV Editorial Team
+          Guide · Updated {guide.updatedAt} · AuditMyCV
         </p>
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">{guide.title}</h1>
         <p className="text-slate-700 leading-relaxed">
@@ -105,6 +110,52 @@ export default async function GuidePage({
           ))}
         </ul>
       </section>
+
+      <section className="bg-white p-5 rounded-xl border border-slate-200 space-y-3">
+        <h2 className="text-lg font-semibold text-slate-900">ATS &amp; Recruiter Screening Pipeline (2027)</h2>
+        <svg viewBox="0 0 720 120" className="w-full h-auto" role="img" aria-label="ATS parsing and recruiter screening pipeline">
+          <rect x="10" y="20" width="150" height="76" rx="10" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.5" />
+          <text x="85" y="50" textAnchor="middle" fontSize="13" fontWeight="700" fill="#0f172a">1. File Upload</text>
+          <text x="85" y="70" textAnchor="middle" fontSize="11" fill="#475569">DOCX / Text PDF</text>
+          <path d="M165 58 L195 58" stroke="#059669" strokeWidth="2.5" markerEnd="url(#arrow)" />
+          <rect x="200" y="20" width="150" height="76" rx="10" fill="#ecfdf5" stroke="#059669" strokeWidth="1.5" />
+          <text x="275" y="50" textAnchor="middle" fontSize="13" fontWeight="700" fill="#065f46">2. Parser Extraction</text>
+          <text x="275" y="70" textAnchor="middle" fontSize="11" fill="#047857">Single-Column Order</text>
+          <path d="M355 58 L385 58" stroke="#059669" strokeWidth="2.5" />
+          <rect x="390" y="20" width="150" height="76" rx="10" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.5" />
+          <text x="465" y="50" textAnchor="middle" fontSize="13" fontWeight="700" fill="#0f172a">3. Keyword &amp; OPM</text>
+          <text x="465" y="70" textAnchor="middle" fontSize="11" fill="#475569">JD + GS Alignment</text>
+          <path d="M545 58 L575 58" stroke="#059669" strokeWidth="2.5" />
+          <rect x="580" y="20" width="130" height="76" rx="10" fill="#0f172a" />
+          <text x="645" y="50" textAnchor="middle" fontSize="13" fontWeight="700" fill="#ffffff">4. Human Review</text>
+          <text x="645" y="70" textAnchor="middle" fontSize="11" fill="#cbd5e1">6–10s Skim + Metrics</text>
+        </svg>
+      </section>
+
+      {guide.sections?.map((sec) => (
+        <section key={sec.heading} className="bg-white p-5 rounded-xl border border-slate-200 space-y-3">
+          <h2 className="text-lg font-semibold text-slate-900">{sec.heading}</h2>
+          {sec.paragraphs.map((p, i) => (
+            <p key={i} className="text-sm sm:text-base text-slate-700 leading-relaxed">
+              {p}
+            </p>
+          ))}
+        </section>
+      ))}
+
+      {guide.faqs && guide.faqs.length > 0 && (
+        <section className="bg-white p-5 rounded-xl border border-slate-200 space-y-4">
+          <h2 className="text-lg font-semibold text-slate-900">Frequently Asked Questions</h2>
+          <div className="space-y-3">
+            {guide.faqs.map((faq) => (
+              <div key={faq.q} className="border-b border-slate-100 pb-3 last:border-b-0 last:pb-0">
+                <h3 className="text-sm sm:text-base font-semibold text-slate-900">{faq.q}</h3>
+                <p className="text-sm text-slate-700 mt-1 leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="bg-white p-5 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
         <h2 className="text-lg font-semibold text-slate-900">Sources &amp; Benchmark Data</h2>

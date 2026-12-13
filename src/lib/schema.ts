@@ -24,7 +24,7 @@ export function buildWebApplicationSchema(params: {
     description: params.description,
     url: `${SITE_URL}${params.path}`,
     applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Any',
+    operatingSystem: 'Any (Browser-Local)',
     isAccessibleForFree: true,
     offers: {
       '@type': 'Offer',
