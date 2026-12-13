@@ -50,7 +50,6 @@ export const NETWORK_SITES = [
   { domain: "gamerulepro.com", label: "GameRulePro", cat: "Tools", desc: "Game rules and references" },
   { domain: "gamefixpro.com", label: "GameFixPro", cat: "Tools", desc: "Game troubleshooting" },
   { domain: "devfixpro.com", label: "DevFixPro", cat: "Tools", desc: "Developer fix guides" },
-  { domain: "filefixpro.com", label: "FileFixPro", cat: "Tools", desc: "File repair guides" },
   { domain: "tweakgearpro.com", label: "TweakGearPro", cat: "Tools", desc: "Gear tweak guides" },
 ];
 
