@@ -179,7 +179,7 @@ export function runFullAudit(input: {
       originalLine: line,
       issue: 'Uses passive phrasing without a quantified outcome.',
       rewrites: [
-        `Spearheaded ${line.replace(/^(responsible for|helped with|worked on|assisted with)\s+/i, '')}, reducing turnaround time by 25%.`,
+        `Spearheaded ${line.replace(/^[-•*\s]+/, '').replace(/^(responsible for|helped with|worked on|assisted with)\s+/i, '').replace(/[.。]+$/, '').trim()}, reducing turnaround time by 25%.`,
         `Delivered ${line.replace(/^(responsible for|helped with|worked on|assisted with)\s+/i, '')} across 4 cross-functional teams, driving $180K in annual savings.`,
       ],
     }));
