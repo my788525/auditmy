@@ -43,7 +43,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
-        <script defer src="https://mail.lianu.com/matrix-analytics.js" />
+        <script defer src="/_m/s.js"></script>
       </head>
       <body className="min-h-screen bg-slate-50 text-slate-900 antialiased flex flex-col">
         <div className="bg-emerald-900 text-emerald-50 text-xs sm:text-sm py-2 px-4 text-center font-medium">
