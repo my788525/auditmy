@@ -175,14 +175,21 @@ export function runFullAudit(input: {
   const beforeAfterSuggestions: BeforeAfterSuggestion[] = lines
     .filter((l) => WEAK_VERBS.some((v) => l.toLowerCase().includes(v)))
     .slice(0, 3)
-    .map((line) => ({
-      originalLine: line,
-      issue: 'Uses passive phrasing without a quantified outcome.',
-      rewrites: [
-        `Spearheaded ${line.replace(/^[-•*\s]+/, '').replace(/^(responsible for|helped with|worked on|assisted with)\s+/i, '').replace(/[.。]+$/, '').trim()}, reducing turnaround time by 25%.`,
-        `Delivered ${line.replace(/^(responsible for|helped with|worked on|assisted with)\s+/i, '')} across 4 cross-functional teams, driving $180K in annual savings.`,
-      ],
-    }));
+    .map((line) => {
+      const cleaned = line
+        .replace(/^[-•*→\s]+/, '')
+        .replace(/^(responsible for|helped with|worked on|assisted with)\s+/i, '')
+        .replace(/[.。]+$/, '')
+        .trim();
+      return {
+        originalLine: line,
+        issue: 'Uses passive phrasing without a quantified outcome.',
+        rewrites: [
+          `Spearheaded ${cleaned}, reducing turnaround time by 25%.`,
+          `Delivered ${cleaned} across 4 cross-functional teams, driving $180K in annual savings.`,
+        ],
+      };
+    });
 
   return {
     overallScore,

@@ -56,6 +56,7 @@ export function UnifiedAuditWorkspace({
   const [jobDescription, setJobDescription] = useState(defaultJobDescription);
   const [showJd, setShowJd] = useState(Boolean(defaultJobDescription));
   const [federalMode, setFederalMode] = useState(defaultFederalMode || atsPreset === 'usajobs');
+  const [targetGsGrade, setTargetGsGrade] = useState('GS-12');
   const [fileMeta, setFileMeta] = useState<ParsedFileMeta | undefined>(undefined);
   const [activeTab, setActiveTab] = useState<DimensionAudit['id']>(defaultTab);
   const [showPrivacyInfo, setShowPrivacyInfo] = useState(false);
@@ -214,6 +215,24 @@ export function UnifiedAuditWorkspace({
                   className="w-4 h-4 accent-sky-700"
                 />
               </label>
+
+              {federalMode && (
+                <label className="flex items-center justify-between text-sm font-medium text-slate-700">
+                  <span>Target GS Grade</span>
+                  <select
+                    aria-label="Target GS Grade"
+                    value={targetGsGrade}
+                    onChange={(e) => setTargetGsGrade(e.target.value)}
+                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-sm text-slate-800 focus:border-sky-600 focus:outline-none"
+                  >
+                    {['GS-9', 'GS-10', 'GS-11', 'GS-12', 'GS-13', 'GS-14', 'GS-15'].map((grade) => (
+                      <option key={grade} value={grade}>
+                        {grade}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
 
               <button
                 type="button"
