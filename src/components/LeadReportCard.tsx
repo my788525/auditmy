@@ -76,14 +76,14 @@ export function LeadReportCard({
               Print / Save PDF Sheet
             </button>
             <a
-              href="https://checkout.dodopayments.com/buy/pdt_0NrtWvt4cNP4RkoqKl9Qw?src=ratefig_LeadReportCard&redirect_url=https%3A%2F%2Fratefig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess"
+              href="https://mail.lianu.com/api/creem/checkout?pid=prod_zZEsRI4nhOBLPb3tQp5d1?src=ratefig_LeadReportCard&redirect_url=https%3A%2F%2Fratefig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => {
                 fetch('https://send.lianu.com/api/vip/track-click', {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ site: 'ratefig.com', product_id: 'pdt_0NrtWvt4cNP4RkoqKl9Qw', source: 'lead_card_cta' }),
+                  body: JSON.stringify({ site: 'ratefig.com', product_id: 'prod_zZEsRI4nhOBLPb3tQp5d1', source: 'lead_card_cta' }),
                 }).catch(() => {});
               }}
               className="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition shadow-md"

@@ -166,7 +166,7 @@ export function ArticleLayout({
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-3">
                 <a
-                  href="https://checkout.dodopayments.com/buy/pdt_0NsMespo4o25QFAQkwVjM?redirect_url=https%3A%2F%2Fratefig.com%2Fcheckout%2Fsuccess%2F&src=ratefig_ArticleLayout"
+                  href="https://mail.lianu.com/api/creem/checkout?pid=prod_1cs9UoTkLspTOZPXweMKUX?redirect_url=https%3A%2F%2Fratefig.com%2Fcheckout%2Fsuccess%2F&src=ratefig_ArticleLayout"
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{ color: '#ffffff', textDecoration: 'none', backgroundColor: '#0f172a' }}

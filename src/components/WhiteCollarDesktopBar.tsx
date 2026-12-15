@@ -19,7 +19,7 @@ export default function WhiteCollarDesktopBar() {
       fetch("https://send.lianu.com/api/vip/track-click", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ site: "ratefig.com", product_id: "pdt_0NrtWvt4cNP4RkoqKl9Qw", product_key: "ratefig", source: "desktop_action_bar" })
+        body: JSON.stringify({ site: "ratefig.com", product_id: "prod_zZEsRI4nhOBLPb3tQp5d1", product_key: "ratefig", source: "desktop_action_bar" })
       }).catch(() => {});
     } catch {}
   };
@@ -43,7 +43,7 @@ export default function WhiteCollarDesktopBar() {
         </button>
       </div>
       <a
-        href="https://checkout.dodopayments.com/buy/pdt_0NrtWvt4cNP4RkoqKl9Qw?src=ratefig_WhiteCollarDesktopBar&redirect_url=https%3A%2F%2Fratefig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess"
+        href="https://mail.lianu.com/api/creem/checkout?pid=prod_zZEsRI4nhOBLPb3tQp5d1?src=ratefig_WhiteCollarDesktopBar&redirect_url=https%3A%2F%2Fratefig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess"
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleVipClick}

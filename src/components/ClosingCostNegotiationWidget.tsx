@@ -160,7 +160,7 @@ export function ClosingCostNegotiationWidget() {
             &#128274; 100% Private &amp; Offline &middot; No Phone Number, No Broker Spam Calls, No Subscription
           </span>
           <a
-            href="https://checkout.dodopayments.com/buy/pdt_0NsMespo4o25QFAQkwVjM?redirect_url=https%3A%2F%2Fratefig.com%2Fcheckout%2Fsuccess%2F%3Fzip%3DRateFig-TRID-Loan-Estimate-Auditor-Curtailment-Lab-2026.zip&src=ratefig_ClosingCostNegotiationWidget"
+            href="https://mail.lianu.com/api/creem/checkout?pid=prod_1cs9UoTkLspTOZPXweMKUX?redirect_url=https%3A%2F%2Fratefig.com%2Fcheckout%2Fsuccess%2F%3Fzip%3DRateFig-TRID-Loan-Estimate-Auditor-Curtailment-Lab-2026.zip&src=ratefig_ClosingCostNegotiationWidget"
             className="inline-flex items-center rounded-lg bg-slate-900 px-5 py-2.5 text-xs font-bold text-white hover:bg-slate-800"
           >
             Unlock Full Excel Pack ($19) &rarr;

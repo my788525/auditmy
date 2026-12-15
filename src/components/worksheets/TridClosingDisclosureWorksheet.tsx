@@ -671,14 +671,14 @@ export function TridClosingDisclosureWorksheet() {
           <div className="mt-5">
             <div className="flex flex-col sm:flex-row gap-3">
               <DodoCheckoutButton
-                productId="pdt_0NsMespo4o25QFAQkwVjM"
+                productId="prod_1cs9UoTkLspTOZPXweMKUX"
                 zipFile="RateFig-TRID-Loan-Estimate-Auditor-Curtailment-Lab-2026.zip"
                 source="trid_worksheet_19"
                 label="TRID Excel Lab ($19.00) →"
                 className="flex-1 inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-bold text-white hover:bg-slate-800 transition cursor-pointer"
               />
               <DodoCheckoutButton
-                productId="pdt_0NrtWvt4cNP4RkoqKl9Qw"
+                productId="prod_zZEsRI4nhOBLPb3tQp5d1"
                 zipFile="RateFig-Mortgage-Junk-Fee-Elimination-VIP-Suite-2026.zip"
                 source="trid_worksheet_39"
                 label="Full VIP Suite ($39.00) →"

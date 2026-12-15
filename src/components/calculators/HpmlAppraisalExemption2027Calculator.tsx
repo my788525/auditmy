@@ -522,7 +522,7 @@ export function HpmlAppraisalExemption2027Calculator() {
             </div>
 
             <SmartEngagementBar
-              productId="pdt_0NsOgj7rrZHrnm6CncgcZ"
+              productId="prod_2ItCgsXe7hMx7iWnjpoqEn"
               source="hpml_2027_floating_bar"
               label="Export HPML &amp; TRID Audit ($4.99)"
               calcName="2027 HPML Appraisal Exemption Check"
@@ -563,13 +563,13 @@ export function HpmlAppraisalExemption2027Calculator() {
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <DodoCheckoutButton
-                    productId="pdt_0NsMespo4o25QFAQkwVjM"
+                    productId="prod_1cs9UoTkLspTOZPXweMKUX"
                     zipFile="RateFig-TRID-Closing-Disclosure-Audit-Defense-Kit.zip"
                     source="hpml_2027_calc_suite"
                     label="Get TRID & Appraisal Defense Suite ($19) →"
                   />
                   <DodoCheckoutButton
-                    productId="pdt_0NsOgj7rrZHrnm6CncgcZ"
+                    productId="prod_2ItCgsXe7hMx7iWnjpoqEn"
                     zipFile="RateFig-Lender-Fee-Tolerance-Violation-Demand-Pack.zip"
                     source="hpml_2027_calc_quick"
                     label="Fee Cure Pack ($4.99)"

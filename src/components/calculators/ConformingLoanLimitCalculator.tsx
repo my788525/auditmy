@@ -712,13 +712,13 @@ export function ConformingLoanLimitCalculator() {
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <DodoCheckoutButton
-                    productId="pdt_0NsMespo4o25QFAQkwVjM"
+                    productId="prod_1cs9UoTkLspTOZPXweMKUX"
                     zipFile="RateFig-TRID-Closing-Disclosure-Audit-Defense-Kit.zip"
                     source="conforming_2027_calc_suite"
                     label="Get TRID Defense Suite ($19) →"
                   />
                   <DodoCheckoutButton
-                    productId="pdt_0NsOgj7rrZHrnm6CncgcZ"
+                    productId="prod_2ItCgsXe7hMx7iWnjpoqEn"
                     zipFile="RateFig-Lender-Fee-Tolerance-Violation-Demand-Pack.zip"
                     source="conforming_2027_calc_quick"
                     label="Tolerance Cure Pack ($4.99)"
@@ -924,7 +924,7 @@ export function ConformingLoanLimitCalculator() {
 
       {/* Floating Smart Engagement Bar */}
       <SmartEngagementBar
-        productId="pdt_0NsOgj7rrZHrnm6CncgcZ"
+        productId="prod_2ItCgsXe7hMx7iWnjpoqEn"
         source="conforming_smart_bar"
         label="Export Loan Sheet ($4.99)"
         calcName="Conforming Limit Analysis"

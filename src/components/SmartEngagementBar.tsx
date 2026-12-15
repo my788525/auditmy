@@ -11,7 +11,7 @@ interface SmartEngagementBarProps {
 }
 
 export default function SmartEngagementBar({
-  productId = 'pdt_0NsMespo4o25QFAQkwVjM',
+  productId = 'prod_1cs9UoTkLspTOZPXweMKUX',
   source = 'smart_floating_bar',
   label = 'Export Loan Sheet ($4.99)',
   calcName = 'Conforming Limit Analysis',
