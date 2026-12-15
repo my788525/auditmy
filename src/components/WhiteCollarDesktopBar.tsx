@@ -43,7 +43,7 @@ export default function WhiteCollarDesktopBar() {
         </button>
       </div>
       <a
-        href="https://mail.lianu.com/api/creem/checkout?pid=prod_zZEsRI4nhOBLPb3tQp5d1?src=ratefig_WhiteCollarDesktopBar&redirect_url=https%3A%2F%2Fratefig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess"
+        href="https://mail.lianu.com/api/creem/checkout?pid=prod_zZEsRI4nhOBLPb3tQp5d1&src=ratefig_WhiteCollarDesktopBar&redirect_url=https%3A%2F%2Fratefig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess"
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleVipClick}
