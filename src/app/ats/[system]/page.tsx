@@ -13,7 +13,11 @@ export async function generateMetadata({ params }: { params: Promise<{ system: s
   const { system } = await params;
   const data = ATS_SYSTEMS.find((s) => s.slug === system);
   if (!data) return {};
-  return { title: data.title, description: data.description };
+  return {
+    title: data.title,
+    description: data.description,
+    alternates: { canonical: `https://auditmy.cv/ats/${data.slug}/` },
+  };
 }
 
 export default async function AtsSystemPage({ params }: { params: Promise<{ system: string }> }) {

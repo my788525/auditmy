@@ -7,6 +7,9 @@ export const metadata = {
   title: 'AuditMyCV — 2027 Local ATS Resume & Federal USAJOBS Checker',
   description:
     'Drop a PDF or DOCX resume to run a 100% browser-local 5-dimension ATS formatting, JD keyword, impact verb, and Federal OPM audit. Zero bytes uploaded.',
+  alternates: {
+    canonical: 'https://auditmy.cv/',
+  },
 };
 
 export default function HomePage() {

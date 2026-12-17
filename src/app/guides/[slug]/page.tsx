@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GUIDES } from "@/data/guides";
-import { buildFaqSchema } from "@/lib/schema";
+import { EDITORIAL_AUTHOR, EDITORIAL_REVIEWER, buildFaqSchema } from "@/lib/schema";
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
@@ -38,8 +38,9 @@ export default async function GuidePage({
     headline: guide.title,
     description: guide.description,
     dateModified: guide.updatedAt,
-    author: { "@type": "Person", name: "AuditMyCV Maintainer" },
-    publisher: { "@type": "Organization", name: "AuditMyCV", sameAs: [] },
+    author: EDITORIAL_AUTHOR,
+    reviewedBy: EDITORIAL_REVIEWER,
+    publisher: { "@type": "Organization", "@id": "https://auditmy.cv/#organization", name: "AuditMyCV", url: "https://auditmy.cv/" },
   };
   const faqLd = guide.faqs?.length ? buildFaqSchema(guide.faqs) : null;
 

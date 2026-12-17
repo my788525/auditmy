@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ series: s
   return {
     title: `${data.seriesCode} ${data.title} Federal Resume Checker (2027) | AuditMyCV`,
     description: `OPM qualification essentials, mandatory USAJOBS resume fields, and local compliance audit for ${data.seriesCode} ${data.title}.`,
+    alternates: { canonical: `https://auditmy.cv/federal/${data.slug}/` },
   };
 }
 

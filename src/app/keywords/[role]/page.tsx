@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ role: str
   return {
     title: `${data.title} Resume Keywords & ATS Skills (2027) | AuditMyCV`,
     description: `25+ verified 2027 ATS resume keywords, Must-Have vs. Nice-to-Have skills, and quantified bullet examples for ${data.title} roles.`,
+    alternates: { canonical: `https://auditmy.cv/keywords/${data.slug}/` },
   };
 }
 

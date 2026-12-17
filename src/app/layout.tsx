@@ -26,9 +26,17 @@ export const metadata: Metadata = {
 const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://auditmy.cv/#organization",
   name: "AuditMyCV",
-  url: "https://auditmy.cv",
-  sameAs: [],
+  url: "https://auditmy.cv/",
+  description:
+    "100% browser-local ATS resume formatting, JD keyword matching, and USAJOBS federal compliance diagnostics.",
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "Editorial & Corrections",
+    email: "team@auditmy.cv",
+    url: "https://auditmy.cv/contact/",
+  },
 };
 
 export default function RootLayout({
@@ -89,7 +97,10 @@ export default function RootLayout({
               <div>
                 <p className="font-semibold text-white">AuditMyCV</p>
                 <p className="text-xs text-slate-400 mt-1">
-                  Zero-Upload · 100% Browser-Local Resume Diagnostics. Authored &amp; reviewed by AuditMyCV Editorial Team.
+                  Zero-Upload · 100% Browser-Local Resume Diagnostics. Authored by{" "}
+                  <Link href="/about/#daniel-chen" className="underline hover:text-white">Daniel Chen</Link> &amp;
+                  reviewed by{" "}
+                  <Link href="/about/#rachel-holloway" className="underline hover:text-white">Rachel Holloway</Link>.
                 </p>
               </div>
               <div className="flex flex-wrap gap-4 text-xs">
