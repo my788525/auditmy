@@ -3,8 +3,8 @@ title: "Do You Need PMI in 2026–2027? Statutory Cancellation Under 12 U.S.C. �
 description: "Institutional guide to Private Mortgage Insurance (PMI): 2026–2027 FICO/LTV cost tiers, statutory 80% request vs. 78% auto-termination under the Homeowners Protection Act (12 U.S.C. § 4901), Fannie Mae B-8.1-04 appreciation rules, and FHA MIP comparison."
 category: "Mortgage Insurance"
 date: '2026-12-11'
-updated: '2026-12-11'
-author: "David Chen, CFA — Residential Mortgage & Capital Markets Analyst"
+updated: '2026-12-20'
+author: "AuditMyCV Editorial Team"
 keywords:
   primary: "do you need pmi"
   secondary:
