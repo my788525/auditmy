@@ -41,7 +41,16 @@ export default function HomePage() {
 
       <UnifiedAuditWorkspace />
 
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4">
+      <section className="grid grid-cols-1 md:grid-cols-4 gap-5 pt-4">
+        <Link
+          href="/ats-formatting-scanner/"
+          className="rounded-xl border border-slate-200 bg-white p-5 hover:border-sky-600 transition-colors"
+        >
+          <h2 className="text-base font-bold text-slate-900">ATS Formatting Scanner →</h2>
+          <p className="text-sm text-slate-600 mt-1">
+            Catch multi-column tabs, tables, header/footer loss, and PDF ligatures locally.
+          </p>
+        </Link>
         <Link
           href="/templates/"
           className="rounded-xl border border-slate-200 bg-white p-5 hover:border-sky-600 transition-colors"
